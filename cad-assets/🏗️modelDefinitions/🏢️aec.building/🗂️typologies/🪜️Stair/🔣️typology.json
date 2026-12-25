@@ -1,0 +1,21 @@
+{
+  "schema": "spatial.typology",
+  "id": "building.building.stair",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Stair", "de": "Treppe" },
+    "reuse": { "en": "Stair", "de": "Treppe" }
+  },
+  "description": {
+    "native": { "en": "Stepped circulation element.", "de": "Gestuftes Erschließungselement." },
+    "reuse": { "en": "Stepped circulation element.", "de": "Gestuftes Erschließungselement." }
+  },
+  "primitiveKinds": ["solid"],
+  "style": {
+    "color": "#E8913A",
+    "edgeColor": "#A86428",
+    "opacity": 0.8
+  },
+  "actions": [],
+  "interactions": ["building.building.placeStair"]
+}

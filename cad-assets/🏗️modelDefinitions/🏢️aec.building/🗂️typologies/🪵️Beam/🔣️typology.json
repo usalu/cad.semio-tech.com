@@ -1,0 +1,21 @@
+{
+  "schema": "spatial.typology",
+  "id": "building.building.beam",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Beam", "de": "Träger" },
+    "reuse": { "en": "Beam", "de": "Träger" }
+  },
+  "description": {
+    "native": { "en": "Horizontal spanning member.", "de": "Horizontal spannendes Bauteil." },
+    "reuse": { "en": "Horizontal spanning member.", "de": "Horizontal spannendes Bauteil." }
+  },
+  "primitiveKinds": ["curve"],
+  "style": {
+    "color": "#5B7FA5",
+    "edgeColor": "#3D5670",
+    "opacity": 0.82
+  },
+  "actions": [],
+  "interactions": ["building.building.placeBeam"]
+}

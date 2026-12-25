@@ -1,0 +1,16 @@
+{
+  "schema": "spatial.typology",
+  "id": "spatial.shape.curve.circle",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Circle", "de": "Kreis" },
+    "reuse": { "en": "Circle", "de": "Kreis" }
+  },
+  "description": {
+    "native": { "en": "Typology produced by curve.circle.", "de": "Typologie, die von curve.circle erzeugt wird." },
+    "reuse": { "en": "Typology produced by curve.circle.", "de": "Typologie, die von curve.circle erzeugt wird." }
+  },
+  "actions": ["command.finish", "command.addPoint"],
+  "interactions": ["curve.circle"],
+  "primitiveKinds": ["curve"]
+}

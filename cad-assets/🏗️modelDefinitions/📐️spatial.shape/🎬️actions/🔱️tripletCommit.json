@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "box.tripletCommit",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Box Triplet Commit", "de": "Quader aus drei Punkten übernehmen" },
+    "reuse": { "en": "Box Triplet Commit", "de": "Quader aus drei Punkten übernehmen" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

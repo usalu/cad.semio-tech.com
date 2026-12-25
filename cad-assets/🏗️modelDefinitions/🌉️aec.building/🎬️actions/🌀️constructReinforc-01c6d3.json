@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "structure.structure.constructReinforcedConcreteColumnFromCurveAndHeight",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Construct Reinforced Concrete Column From Curve And Height", "de": "Stahlbetonstütze aus Kurve und Höhe konstruieren" },
+    "reuse": { "en": "Construct Reinforced Concrete Column From Curve And Height", "de": "Stahlbetonstütze aus Kurve und Höhe konstruieren" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

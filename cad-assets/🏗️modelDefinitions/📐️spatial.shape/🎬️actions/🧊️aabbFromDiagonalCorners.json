@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "box.aabbFromDiagonalCorners",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Box Aabb From Diagonal Corners", "de": "Achsparallelen Quader aus Diagonalecken bilden" },
+    "reuse": { "en": "Box Aabb From Diagonal Corners", "de": "Achsparallelen Quader aus Diagonalecken bilden" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

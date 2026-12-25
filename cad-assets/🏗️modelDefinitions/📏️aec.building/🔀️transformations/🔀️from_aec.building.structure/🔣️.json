@@ -1,0 +1,20 @@
+{
+  "schema": "spatial.transformation",
+  "id": "from_aec.building.structure",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "From AEC Building Structure", "de": "Aus AEC-Gebäudetragwerk" },
+    "reuse": { "en": "From AEC Building Structure", "de": "Aus AEC-Gebäudetragwerk" }
+  },
+  "description": {
+    "native": { "en": "Derives a line finite element structural model from an aec.building.structure source model.", "de": "Leitet aus einem Quellmodell von aec.building.structure ein Tragwerksmodell mit Linien-Finite-Elementen ab." },
+    "reuse": { "en": "Derives a line finite element structural model from an aec.building.structure source model.", "de": "Leitet aus einem Quellmodell von aec.building.structure ein Tragwerksmodell mit Linien-Finite-Elementen ab." }
+  },
+  "source": {
+    "modelDefinition": "aec.building.structure"
+  },
+  "target": {
+    "modelDefinition": "aec.building.structure.fem.line"
+  },
+  "typologies": ["structure.linefem.lineelement"]
+}

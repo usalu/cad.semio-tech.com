@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "entity.createAnchor",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Create Anchor", "de": "Anker erstellen" },
+    "reuse": { "en": "Create Anchor", "de": "Anker erstellen" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

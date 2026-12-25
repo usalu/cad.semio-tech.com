@@ -1,0 +1,16 @@
+{
+  "schema": "spatial.typology",
+  "id": "energy.energy.windows",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Windows", "de": "Fenster" },
+    "reuse": { "en": "Windows", "de": "Fenster" }
+  },
+  "description": {
+    "native": { "en": "All external window surfaces.", "de": "Alle äußeren Fensterflächen." },
+    "reuse": { "en": "All external window surfaces.", "de": "Alle äußeren Fensterflächen." }
+  },
+  "actions": [],
+  "interactions": ["energy.energy.constructWindows"],
+  "primitiveKinds": ["surface"]
+}

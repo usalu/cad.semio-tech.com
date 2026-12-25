@@ -1,0 +1,1279 @@
+{
+  "schema": "spatial.interaction",
+  "id": "surface.extrudeCrv",
+  "version": "1.0.0",
+  "label": {"native": {"en": "Extrude Curve", "de": "Kurve extrudieren"}, "reuse": {"en": "Extrude Curve", "de": "Kurve extrudieren"}},
+  "key": "ex",
+  "produces": {"typology": "spatial.shape.surface.extrude-crv"},
+  "definitions": [
+    {
+      "name": "pointerLeftOrigin",
+      "value": {
+        "kind": "binop",
+        "operation": ">",
+        "left": {
+          "kind": "distance",
+          "a": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "origin"}]},
+          "b": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "point"}]}
+        },
+        "right": {"kind": "const", "value": 1e-09}
+      }
+    },
+    {
+      "name": "heightAlongDirection",
+      "value": {
+        "kind": "call",
+        "function": "dot",
+        "args": [
+          {
+            "kind": "call",
+            "function": "sub",
+            "args": [
+              {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+              {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "origin"}]}
+            ]
+          },
+          {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "direction"}]}
+        ]
+      }
+    },
+    {
+      "name": "extrusionVector",
+      "value": {
+        "kind": "call",
+        "function": "scale",
+        "args": [
+          {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "direction"}]},
+          {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "distance"}]}
+        ]
+      }
+    },
+    {
+      "name": "extrusionTip",
+      "value": {
+        "kind": "call",
+        "function": "add",
+        "args": [{"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "origin"}]}, {"kind": "definition", "name": "extrusionVector"}]
+      }
+    },
+    {
+      "name": "hasExtrusion",
+      "value": {
+        "kind": "all",
+        "args": [
+          {"kind": "exists", "target": {"root": "context", "segments": [{"kind": "field", "name": "distance"}]}},
+          {"kind": "exists", "target": {"root": "context", "segments": [{"kind": "field", "name": "origin"}]}}
+        ]
+      }
+    },
+    {
+      "name": "curveCount",
+      "value": {
+        "kind": "if",
+        "condition": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]},
+        "then": {"kind": "call", "function": "count", "args": [{"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]}]},
+        "else": {"kind": "const", "value": 0}
+      }
+    },
+    {
+      "name": "curvesAlongDirection",
+      "value": {
+        "kind": "call",
+        "function": "count",
+        "args": [
+          {
+            "kind": "call",
+            "function": "flatten",
+            "args": [
+              {
+                "kind": "sequence",
+                "count": {"kind": "definition", "name": "curveCount"},
+                "index": "i",
+                "item": {
+                  "kind": "let",
+                  "bindings": [
+                    {
+                      "name": "heading",
+                      "value": {
+                        "kind": "call",
+                        "function": "field",
+                        "args": [
+                          {
+                            "kind": "call",
+                            "function": "item",
+                            "args": [{"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]}, {"kind": "var", "name": "i"}]
+                          },
+                          {"kind": "const", "value": "direction"}
+                        ]
+                      }
+                    }
+                  ],
+                  "in": {
+                    "kind": "if",
+                    "condition": {"kind": "var", "name": "heading"},
+                    "then": {
+                      "kind": "if",
+                      "condition": {
+                        "kind": "binop",
+                        "operation": "<",
+                        "left": {
+                          "kind": "call",
+                          "function": "length",
+                          "args": [
+                            {
+                              "kind": "call",
+                              "function": "cross",
+                              "args": [
+                                {"kind": "var", "name": "heading"},
+                                {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "direction"}]}
+                              ]
+                            }
+                          ]
+                        },
+                        "right": {"kind": "const", "value": 1e-06}
+                      },
+                      "then": {"kind": "list", "items": [{"kind": "const", "value": 1}]},
+                      "else": {"kind": "list", "items": []}
+                    },
+                    "else": {"kind": "list", "items": []}
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "curveIsSquareOn",
+      "value": {
+        "kind": "binop",
+        "operation": "<",
+        "left": {
+          "kind": "binop",
+          "operation": "+",
+          "left": {
+            "kind": "binop",
+            "operation": "+",
+            "left": {
+              "kind": "binop",
+              "operation": "*",
+              "left": {
+                "kind": "abs",
+                "arg": {
+                  "kind": "call",
+                  "function": "component",
+                  "args": [{"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "direction"}]}, {"kind": "const", "value": 0}]
+                }
+              },
+              "right": {
+                "kind": "binop",
+                "operation": "-",
+                "left": {
+                  "kind": "call",
+                  "function": "component",
+                  "args": [
+                    {
+                      "kind": "path",
+                      "root": "context",
+                      "segments": [{"kind": "field", "name": "curves"}, {"kind": "index", "index": 0}, {"kind": "field", "name": "max"}]
+                    },
+                    {"kind": "const", "value": 0}
+                  ]
+                },
+                "right": {
+                  "kind": "call",
+                  "function": "component",
+                  "args": [
+                    {
+                      "kind": "path",
+                      "root": "context",
+                      "segments": [{"kind": "field", "name": "curves"}, {"kind": "index", "index": 0}, {"kind": "field", "name": "min"}]
+                    },
+                    {"kind": "const", "value": 0}
+                  ]
+                }
+              }
+            },
+            "right": {
+              "kind": "binop",
+              "operation": "*",
+              "left": {
+                "kind": "abs",
+                "arg": {
+                  "kind": "call",
+                  "function": "component",
+                  "args": [{"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "direction"}]}, {"kind": "const", "value": 1}]
+                }
+              },
+              "right": {
+                "kind": "binop",
+                "operation": "-",
+                "left": {
+                  "kind": "call",
+                  "function": "component",
+                  "args": [
+                    {
+                      "kind": "path",
+                      "root": "context",
+                      "segments": [{"kind": "field", "name": "curves"}, {"kind": "index", "index": 0}, {"kind": "field", "name": "max"}]
+                    },
+                    {"kind": "const", "value": 1}
+                  ]
+                },
+                "right": {
+                  "kind": "call",
+                  "function": "component",
+                  "args": [
+                    {
+                      "kind": "path",
+                      "root": "context",
+                      "segments": [{"kind": "field", "name": "curves"}, {"kind": "index", "index": 0}, {"kind": "field", "name": "min"}]
+                    },
+                    {"kind": "const", "value": 1}
+                  ]
+                }
+              }
+            }
+          },
+          "right": {
+            "kind": "binop",
+            "operation": "*",
+            "left": {
+              "kind": "abs",
+              "arg": {
+                "kind": "call",
+                "function": "component",
+                "args": [{"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "direction"}]}, {"kind": "const", "value": 2}]
+              }
+            },
+            "right": {
+              "kind": "binop",
+              "operation": "-",
+              "left": {
+                "kind": "call",
+                "function": "component",
+                "args": [
+                  {
+                    "kind": "path",
+                    "root": "context",
+                    "segments": [{"kind": "field", "name": "curves"}, {"kind": "index", "index": 0}, {"kind": "field", "name": "max"}]
+                  },
+                  {"kind": "const", "value": 2}
+                ]
+              },
+              "right": {
+                "kind": "call",
+                "function": "component",
+                "args": [
+                  {
+                    "kind": "path",
+                    "root": "context",
+                    "segments": [{"kind": "field", "name": "curves"}, {"kind": "index", "index": 0}, {"kind": "field", "name": "min"}]
+                  },
+                  {"kind": "const", "value": 2}
+                ]
+              }
+            }
+          }
+        },
+        "right": {"kind": "const", "value": 1e-06}
+      }
+    },
+    {
+      "name": "sweptArea",
+      "value": {
+        "kind": "if",
+        "condition": {"kind": "binop", "operation": "==", "left": {"kind": "definition", "name": "curveCount"}, "right": {"kind": "const", "value": 1}},
+        "then": {
+          "kind": "if",
+          "condition": {
+            "kind": "path",
+            "root": "context",
+            "segments": [{"kind": "field", "name": "curves"}, {"kind": "index", "index": 0}, {"kind": "field", "name": "direction"}]
+          },
+          "then": {
+            "kind": "call",
+            "function": "length",
+            "args": [
+              {
+                "kind": "call",
+                "function": "cross",
+                "args": [
+                  {
+                    "kind": "call",
+                    "function": "scale",
+                    "args": [
+                      {
+                        "kind": "path",
+                        "root": "context",
+                        "segments": [{"kind": "field", "name": "curves"}, {"kind": "index", "index": 0}, {"kind": "field", "name": "direction"}]
+                      },
+                      {
+                        "kind": "path",
+                        "root": "context",
+                        "segments": [{"kind": "field", "name": "curves"}, {"kind": "index", "index": 0}, {"kind": "field", "name": "length"}]
+                      }
+                    ]
+                  },
+                  {"kind": "definition", "name": "extrusionVector"}
+                ]
+              }
+            ]
+          },
+          "else": {
+            "kind": "if",
+            "condition": {"kind": "definition", "name": "curveIsSquareOn"},
+            "then": {
+              "kind": "binop",
+              "operation": "*",
+              "left": {
+                "kind": "path",
+                "root": "context",
+                "segments": [{"kind": "field", "name": "curves"}, {"kind": "index", "index": 0}, {"kind": "field", "name": "length"}]
+              },
+              "right": {"kind": "abs", "arg": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "distance"}]}}
+            },
+            "else": {"kind": "const", "value": null}
+          }
+        },
+        "else": {"kind": "const", "value": null}
+      }
+    },
+    {
+      "name": "heightIsSet",
+      "value": {
+        "kind": "all",
+        "args": [
+          {"kind": "exists", "target": {"root": "context", "segments": [{"kind": "field", "name": "distance"}]}},
+          {
+            "kind": "binop",
+            "operation": ">",
+            "left": {"kind": "abs", "arg": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "distance"}]}},
+            "right": {"kind": "const", "value": 1e-09}
+          }
+        ]
+      }
+    },
+    {
+      "name": "signedDirection",
+      "value": {
+        "kind": "call",
+        "function": "scale",
+        "args": [
+          {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "direction"}]},
+          {"kind": "call", "function": "sign", "args": [{"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "distance"}]}]}
+        ]
+      }
+    }
+  ],
+  "guards": [
+    {
+      "name": "selectionHasCurves",
+      "expr": {
+        "kind": "exists",
+        "target": {"root": "context", "segments": [{"kind": "field", "name": "curves"}, {"kind": "index", "index": 0}, {"kind": "field", "name": "id"}]}
+      }
+    },
+    {
+      "name": "hasExtrusionReady",
+      "expr": {
+        "kind": "all",
+        "args": [
+          {
+            "kind": "exists",
+            "target": {"root": "context", "segments": [{"kind": "field", "name": "curves"}, {"kind": "index", "index": 0}, {"kind": "field", "name": "id"}]}
+          },
+          {"kind": "exists", "target": {"root": "context", "segments": [{"kind": "field", "name": "distance"}]}},
+          {"kind": "definition", "name": "heightIsSet"},
+          {"kind": "binop", "operation": "==", "left": {"kind": "definition", "name": "curvesAlongDirection"}, "right": {"kind": "const", "value": 0}}
+        ]
+      }
+    },
+    {"name": "reaches", "expr": {"kind": "definition", "name": "pointerLeftOrigin"}},
+    {
+      "name": "clickSweeps",
+      "expr": {
+        "kind": "all",
+        "args": [
+          {
+            "kind": "binop",
+            "operation": ">",
+            "left": {
+              "kind": "abs",
+              "arg": {
+                "kind": "call",
+                "function": "dot",
+                "args": [
+                  {
+                    "kind": "call",
+                    "function": "sub",
+                    "args": [
+                      {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "point"}]},
+                      {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "origin"}]}
+                    ]
+                  },
+                  {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "direction"}]}
+                ]
+              }
+            },
+            "right": {"kind": "const", "value": 1e-09}
+          },
+          {"kind": "binop", "operation": "==", "left": {"kind": "definition", "name": "curvesAlongDirection"}, "right": {"kind": "const", "value": 0}}
+        ]
+      }
+    },
+    {
+      "name": "typedSweeps",
+      "expr": {
+        "kind": "all",
+        "args": [
+          {
+            "kind": "binop",
+            "operation": "!=",
+            "left": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "value"}]},
+            "right": {"kind": "const", "value": 0}
+          },
+          {"kind": "binop", "operation": "==", "left": {"kind": "definition", "name": "curvesAlongDirection"}, "right": {"kind": "const", "value": 0}}
+        ]
+      }
+    },
+    {
+      "name": "tallSweep",
+      "expr": {
+        "kind": "all",
+        "args": [
+          {"kind": "definition", "name": "heightIsSet"},
+          {"kind": "binop", "operation": "==", "left": {"kind": "definition", "name": "curvesAlongDirection"}, "right": {"kind": "const", "value": 0}}
+        ]
+      }
+    }
+  ],
+  "machine": {
+    "initial": "idle",
+    "states": [
+      {
+        "name": "idle",
+        "on": [
+          {
+            "event": "start",
+            "transitions": [
+              {
+                "target": "select_curves_to_extrude",
+                "key": "s",
+                "label": {"native": {"en": "Start", "de": "Start"}, "reuse": {"en": "Start", "de": "Start"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+                    "value": {"kind": "const", "value": [0, 0, 0]}
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "points"}]},
+                    "value": {"kind": "const", "value": {}}
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "targets"}]},
+                    "value": {"kind": "const", "value": []}
+                  },
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "curves"}]}},
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "origin"}]}},
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "prevPoint"}]}},
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "direction"}]}},
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "distance"}]}}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "select_curves_to_extrude",
+        "selection": {
+          "accept": ["wire", "edge"],
+          "multiple": true,
+          "prompt": {
+            "native": {"en": "Select the curves to extrude", "de": "Zu extrudierende Kurven auswählen"},
+            "reuse": {"en": "Select the curves to extrude", "de": "Zu extrudierende Kurven auswählen"}
+          }
+        },
+        "on": [
+          {
+            "event": "selection.changed",
+            "transitions": [
+              {
+                "target": "select_curves_to_extrude",
+                "key": "s",
+                "label": {"native": {"en": "Select", "de": "Auswählen"}, "reuse": {"en": "Select", "de": "Auswählen"}},
+                "effects": [
+                  {
+                    "mutation": "action",
+                    "action": "command.addSelection",
+                    "params": {
+                      "field": {"kind": "const", "value": "curves"},
+                      "targets": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "targets"}]}
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "confirm",
+            "transitions": [
+              {
+                "target": "extrusion_distance",
+                "guard": "selectionHasCurves",
+                "key": "f",
+                "label": {"native": {"en": "Finish selection", "de": "Auswahl beenden"}, "reuse": {"en": "Finish selection", "de": "Auswahl beenden"}},
+                "effects": [
+                  {
+                    "mutation": "action",
+                    "action": "command.selectionBboxCenter",
+                    "params": {
+                      "field": {"kind": "const", "value": "origin"},
+                      "targets": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]}
+                    }
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "prevPoint"}]},
+                    "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "origin"}]}
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "direction"}]},
+                    "value": {"kind": "const", "value": [0, 0, 1]}
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+                    "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "origin"}]}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "contextmenu",
+            "transitions": [
+              {
+                "target": "extrusion_distance",
+                "guard": "selectionHasCurves",
+                "key": "RightClick",
+                "label": {"native": {"en": "Finish selection", "de": "Auswahl beenden"}, "reuse": {"en": "Finish selection", "de": "Auswahl beenden"}},
+                "effects": [
+                  {
+                    "mutation": "action",
+                    "action": "command.selectionBboxCenter",
+                    "params": {
+                      "field": {"kind": "const", "value": "origin"},
+                      "targets": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]}
+                    }
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "prevPoint"}]},
+                    "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "origin"}]}
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "direction"}]},
+                    "value": {"kind": "const", "value": [0, 0, 1]}
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+                    "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "origin"}]}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "undo.pick",
+            "transitions": [
+              {
+                "target": "select_curves_to_extrude",
+                "key": "u",
+                "label": {"native": {"en": "Clear selection", "de": "Auswahl leeren"}, "reuse": {"en": "Clear selection", "de": "Auswahl leeren"}},
+                "effects": [
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "curves"}]}},
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "targets"}]},
+                    "value": {"kind": "const", "value": []}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "cancel",
+            "transitions": [
+              {"target": "idle", "key": "x", "label": {"native": {"en": "Cancel", "de": "Abbrechen"}, "reuse": {"en": "Cancel", "de": "Abbrechen"}}}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "extrusion_distance",
+        "pointerAxis": {
+          "origin": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "origin"}]},
+          "direction": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "direction"}]}
+        },
+        "on": [
+          {
+            "event": "pointer.move",
+            "transitions": [
+              {
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+                    "value": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "point"}]}
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "distance"}]},
+                    "value": {"kind": "definition", "name": "heightAlongDirection"}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "pointer.down",
+            "transitions": [
+              {
+                "target": "committed",
+                "guard": "clickSweeps",
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+                    "value": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "point"}]}
+                  },
+                  {
+                    "mutation": "action",
+                    "action": "command.addPoint",
+                    "params": {
+                      "field": {"kind": "const", "value": "points"},
+                      "key": {"kind": "const", "value": "distancePoint"},
+                      "point": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "point"}]}
+                    }
+                  },
+                  {"mutation": "action", "action": "command.assignExtrusionDistance"}
+                ]
+              }
+            ]
+          },
+          {
+            "event": "set.distance",
+            "transitions": [
+              {
+                "target": "committed",
+                "guard": "typedSweeps",
+                "key": "n",
+                "label": {"native": {"en": "Typed distance", "de": "Abstand eingeben"}, "reuse": {"en": "Typed distance", "de": "Abstand eingeben"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "distance"}]},
+                    "value": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "value"}]}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "mode.flip",
+            "transitions": [
+              {
+                "key": "r",
+                "label": {"native": {"en": "Flip direction", "de": "Richtung umkehren"}, "reuse": {"en": "Flip direction", "de": "Richtung umkehren"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "direction"}]},
+                    "value": {
+                      "kind": "call",
+                      "function": "sub",
+                      "args": [{"kind": "const", "value": [0, 0, 0]}, {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "direction"}]}]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "mode.direction",
+            "transitions": [
+              {
+                "target": "pick_direction",
+                "key": "d",
+                "label": {"native": {"en": "Pick direction", "de": "Richtung wählen"}, "reuse": {"en": "Pick direction", "de": "Richtung wählen"}}
+              }
+            ]
+          },
+          {
+            "event": "confirm",
+            "transitions": [
+              {
+                "target": "committed",
+                "guard": "tallSweep",
+                "key": "f",
+                "label": {"native": {"en": "Extrude", "de": "Extrudieren"}, "reuse": {"en": "Extrude", "de": "Extrudieren"}},
+                "effects": [{"mutation": "action", "action": "command.assignExtrusionDistance"}]
+              }
+            ]
+          },
+          {
+            "event": "undo.pick",
+            "transitions": [
+              {
+                "target": "select_curves_to_extrude",
+                "key": "u",
+                "label": {
+                  "native": {"en": "Back to the curves", "de": "Zurück zu den Kurven"},
+                  "reuse": {"en": "Back to the curves", "de": "Zurück zu den Kurven"}
+                },
+                "effects": [
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "distance"}]}},
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "origin"}]}},
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "cursor"}]}},
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "direction"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "event": "cancel",
+            "transitions": [
+              {"target": "idle", "key": "x", "label": {"native": {"en": "Cancel", "de": "Abbrechen"}, "reuse": {"en": "Cancel", "de": "Abbrechen"}}}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "pick_direction",
+        "on": [
+          {
+            "event": "pointer.move",
+            "transitions": [
+              {
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+                    "value": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "point"}]}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "pointer.down",
+            "transitions": [
+              {
+                "target": "extrusion_distance",
+                "guard": "reaches",
+                "effects": [
+                  {
+                    "mutation": "action",
+                    "action": "command.assignDirectionFromPoint",
+                    "params": {"point": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "point"}]}}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "undo.pick",
+            "transitions": [
+              {
+                "target": "extrusion_distance",
+                "key": "u",
+                "label": {
+                  "native": {"en": "Keep the old direction", "de": "Alte Richtung behalten"},
+                  "reuse": {"en": "Keep the old direction", "de": "Alte Richtung behalten"}
+                }
+              }
+            ]
+          },
+          {
+            "event": "cancel",
+            "transitions": [
+              {"target": "extrusion_distance", "key": "x", "label": {"native": {"en": "Back", "de": "Zurück"}, "reuse": {"en": "Back", "de": "Zurück"}}}
+            ]
+          }
+        ]
+      },
+      {"name": "committed", "final": true}
+    ]
+  },
+  "display": {
+    "states": [
+      {
+        "state": "select_curves_to_extrude",
+        "items": [
+          {
+            "kind": "label",
+            "id": "select_curves_to_extrude-prompt",
+            "role": "prompt",
+            "text": {
+              "native": {
+                "en": "Select the curves to extrude, then press Enter",
+                "de": "Zu extrudierende Kurven wählen, dann Enter drücken"
+              },
+              "reuse": {
+                "en": "Select the curves to extrude, then press Enter",
+                "de": "Zu extrudierende Kurven wählen, dann Enter drücken"
+              }
+            },
+            "position": {"kind": "const", "value": [0, 0.25, 1.55]}
+          },
+          {
+            "kind": "preview",
+            "id": "select_curves_to_extrude-preview",
+            "role": "preview",
+            "previewKind": "highlight-curves",
+            "params": {
+              "cursor": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+              "points": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "points"}]},
+              "targets": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]}
+            }
+          },
+          {
+            "kind": "label",
+            "id": "nothing-selected",
+            "role": "info",
+            "text": {
+              "native": {"en": "Select at least one curve", "de": "Mindestens eine Kurve auswählen"},
+              "reuse": {"en": "Select at least one curve", "de": "Mindestens eine Kurve auswählen"}
+            },
+            "position": {
+              "kind": "if",
+              "condition": {"kind": "binop", "operation": "==", "left": {"kind": "definition", "name": "curveCount"}, "right": {"kind": "const", "value": 0}},
+              "then": {"kind": "const", "value": [0, 0.25, 1.3]},
+              "else": {"kind": "const", "value": null}
+            },
+            "tone": {"kind": "const", "value": "warning"}
+          },
+          {
+            "kind": "readout",
+            "id": "readout",
+            "rows": [
+              {
+                "id": "curves",
+                "label": {"native": {"en": "Curves", "de": "Kurven"}, "reuse": {"en": "Curves", "de": "Kurven"}},
+                "value": {"kind": "definition", "name": "curveCount"},
+                "quantity": "count"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "state": "extrusion_distance",
+        "items": [
+          {
+            "kind": "label",
+            "id": "extrusion_distance-prompt",
+            "role": "prompt",
+            "text": {
+              "native": {
+                "en": "Click the height or type it",
+                "de": "Höhe anklicken oder eingeben"
+              },
+              "reuse": {
+                "en": "Click the height or type it",
+                "de": "Höhe anklicken oder eingeben"
+              }
+            },
+            "position": {"kind": "const", "value": [0, 0.25, 1.55]}
+          },
+          {
+            "kind": "preview",
+            "id": "extrusion_distance-preview",
+            "role": "preview",
+            "previewKind": "extrusion",
+            "params": {
+              "cursor": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+              "points": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "points"}]},
+              "targets": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "targets"}]},
+              "direction": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "direction"}]},
+              "origin": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "origin"}]},
+              "distance": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "distance"}]}
+            }
+          },
+          {
+            "kind": "segment",
+            "id": "extrude-axis",
+            "role": "preview",
+            "from": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "origin"}]},
+            "to": {
+              "kind": "if",
+              "condition": {"kind": "definition", "name": "hasExtrusion"},
+              "then": {"kind": "definition", "name": "extrusionTip"},
+              "else": {"kind": "const", "value": null}
+            }
+          },
+          {
+            "kind": "dimension",
+            "id": "height",
+            "role": "info",
+            "from": {
+              "kind": "if",
+              "condition": {
+                "kind": "if",
+                "condition": {"kind": "definition", "name": "hasExtrusion"},
+                "then": {"kind": "definition", "name": "extrusionTip"},
+                "else": {"kind": "const", "value": null}
+              },
+              "then": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "origin"}]},
+              "else": {"kind": "const", "value": null}
+            },
+            "to": {
+              "kind": "if",
+              "condition": {"kind": "definition", "name": "hasExtrusion"},
+              "then": {"kind": "definition", "name": "extrusionTip"},
+              "else": {"kind": "const", "value": null}
+            },
+            "offset": {"kind": "const", "value": 0.3},
+            "quantity": "length",
+            "value": {"kind": "abs", "arg": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "distance"}]}}
+          },
+          {
+            "kind": "point",
+            "id": "tip",
+            "role": "preview",
+            "position": {
+              "kind": "if",
+              "condition": {"kind": "definition", "name": "hasExtrusion"},
+              "then": {"kind": "definition", "name": "extrusionTip"},
+              "else": {"kind": "const", "value": null}
+            }
+          },
+          {
+            "kind": "label",
+            "id": "height-value",
+            "role": "info",
+            "text": {"native": {"en": "Height {d}", "de": "Höhe {d}"}, "reuse": {"en": "Height {d}", "de": "Höhe {d}"}},
+            "position": {
+              "kind": "if",
+              "condition": {"kind": "exists", "target": {"root": "context", "segments": [{"kind": "field", "name": "distance"}]}},
+              "then": {
+                "kind": "if",
+                "condition": {"kind": "definition", "name": "hasExtrusion"},
+                "then": {"kind": "definition", "name": "extrusionTip"},
+                "else": {"kind": "const", "value": null}
+              },
+              "else": {"kind": "const", "value": null}
+            },
+            "values": {
+              "d": {
+                "value": {"kind": "abs", "arg": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "distance"}]}},
+                "quantity": "length"
+              }
+            }
+          },
+          {
+            "kind": "label",
+            "id": "zero",
+            "role": "info",
+            "text": {
+              "native": {
+                "en": "The height is zero: move along the direction or type a height",
+                "de": "Die Höhe ist null: entlang der Richtung bewegen oder Höhe eingeben"
+              },
+              "reuse": {
+                "en": "The height is zero: move along the direction or type a height",
+                "de": "Die Höhe ist null: entlang der Richtung bewegen oder Höhe eingeben"
+              }
+            },
+            "position": {
+              "kind": "if",
+              "condition": {
+                "kind": "binop",
+                "operation": "==",
+                "left": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "distance"}]},
+                "right": {"kind": "const", "value": 0}
+              },
+              "then": {"kind": "const", "value": [0, 0.25, 1.3]},
+              "else": {"kind": "const", "value": null}
+            },
+            "tone": {"kind": "const", "value": "error"}
+          },
+          {
+            "kind": "readout",
+            "id": "readout",
+            "rows": [
+              {
+                "id": "distance",
+                "label": {"native": {"en": "Height", "de": "Höhe"}, "reuse": {"en": "Height", "de": "Höhe"}},
+                "value": {"kind": "abs", "arg": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "distance"}]}},
+                "quantity": "length"
+              },
+              {
+                "id": "direction",
+                "label": {"native": {"en": "Direction", "de": "Richtung"}, "reuse": {"en": "Direction", "de": "Richtung"}},
+                "value": {
+                  "kind": "if",
+                  "condition": {"kind": "exists", "target": {"root": "context", "segments": [{"kind": "field", "name": "distance"}]}},
+                  "then": {
+                    "kind": "if",
+                    "condition": {
+                      "kind": "binop",
+                      "operation": ">",
+                      "left": {
+                        "kind": "call",
+                        "function": "component",
+                        "args": [{"kind": "definition", "name": "signedDirection"}, {"kind": "const", "value": 2}]
+                      },
+                      "right": {"kind": "const", "value": 0.999}
+                    },
+                    "then": {"kind": "const", "value": "+Z"},
+                    "else": {
+                      "kind": "if",
+                      "condition": {
+                        "kind": "binop",
+                        "operation": "<",
+                        "left": {
+                          "kind": "call",
+                          "function": "component",
+                          "args": [{"kind": "definition", "name": "signedDirection"}, {"kind": "const", "value": 2}]
+                        },
+                        "right": {"kind": "const", "value": -0.999}
+                      },
+                      "then": {"kind": "const", "value": "-Z"},
+                      "else": {
+                        "kind": "if",
+                        "condition": {
+                          "kind": "binop",
+                          "operation": ">",
+                          "left": {
+                            "kind": "call",
+                            "function": "component",
+                            "args": [{"kind": "definition", "name": "signedDirection"}, {"kind": "const", "value": 0}]
+                          },
+                          "right": {"kind": "const", "value": 0.999}
+                        },
+                        "then": {"kind": "const", "value": "+X"},
+                        "else": {
+                          "kind": "if",
+                          "condition": {
+                            "kind": "binop",
+                            "operation": "<",
+                            "left": {
+                              "kind": "call",
+                              "function": "component",
+                              "args": [{"kind": "definition", "name": "signedDirection"}, {"kind": "const", "value": 0}]
+                            },
+                            "right": {"kind": "const", "value": -0.999}
+                          },
+                          "then": {"kind": "const", "value": "-X"},
+                          "else": {
+                            "kind": "if",
+                            "condition": {
+                              "kind": "binop",
+                              "operation": ">",
+                              "left": {
+                                "kind": "call",
+                                "function": "component",
+                                "args": [{"kind": "definition", "name": "signedDirection"}, {"kind": "const", "value": 1}]
+                              },
+                              "right": {"kind": "const", "value": 0.999}
+                            },
+                            "then": {"kind": "const", "value": "+Y"},
+                            "else": {
+                              "kind": "if",
+                              "condition": {
+                                "kind": "binop",
+                                "operation": "<",
+                                "left": {
+                                  "kind": "call",
+                                  "function": "component",
+                                  "args": [{"kind": "definition", "name": "signedDirection"}, {"kind": "const", "value": 1}]
+                                },
+                                "right": {"kind": "const", "value": -0.999}
+                              },
+                              "then": {"kind": "const", "value": "-Y"},
+                              "else": {"kind": "const", "value": null}
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {"kind": "const", "value": null}
+                },
+                "quantity": "plain"
+              },
+              {
+                "id": "curves",
+                "label": {"native": {"en": "Curves", "de": "Kurven"}, "reuse": {"en": "Curves", "de": "Kurven"}},
+                "value": {"kind": "definition", "name": "curveCount"},
+                "quantity": "count"
+              },
+              {
+                "id": "area",
+                "label": {"native": {"en": "Surface area", "de": "Flächeninhalt"}, "reuse": {"en": "Surface area", "de": "Flächeninhalt"}},
+                "value": {"kind": "definition", "name": "sweptArea"},
+                "quantity": "area"
+              }
+            ]
+          },
+          {
+            "kind": "label",
+            "id": "along-curve",
+            "role": "info",
+            "text": {
+              "native": {
+                "en": "The direction runs along a line, so there is no surface. Pick another direction (d)",
+                "de": "Die Richtung verläuft entlang einer Linie, es entsteht keine Fläche. Andere Richtung wählen (d)"
+              },
+              "reuse": {
+                "en": "The direction runs along a line, so there is no surface. Pick another direction (d)",
+                "de": "Die Richtung verläuft entlang einer Linie, es entsteht keine Fläche. Andere Richtung wählen (d)"
+              }
+            },
+            "position": {
+              "kind": "if",
+              "condition": {
+                "kind": "binop",
+                "operation": ">",
+                "left": {"kind": "definition", "name": "curvesAlongDirection"},
+                "right": {"kind": "const", "value": 0}
+              },
+              "then": {"kind": "const", "value": [0, 0.25, 1.5]},
+              "else": {"kind": "const", "value": null}
+            },
+            "tone": {"kind": "const", "value": "error"}
+          },
+          {
+            "kind": "label",
+            "id": "heading-along",
+            "role": "info",
+            "text": {
+              "native": {"en": "Extrudes along the direction", "de": "Extrudiert in Richtung"},
+              "reuse": {"en": "Extrudes along the direction", "de": "Extrudiert in Richtung"}
+            },
+            "position": {
+              "kind": "if",
+              "condition": {
+                "kind": "all",
+                "args": [
+                  {"kind": "exists", "target": {"root": "context", "segments": [{"kind": "field", "name": "distance"}]}},
+                  {
+                    "kind": "binop",
+                    "operation": "!=",
+                    "left": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "distance"}]},
+                    "right": {"kind": "const", "value": 0}
+                  },
+                  {
+                    "kind": "binop",
+                    "operation": ">",
+                    "left": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "distance"}]},
+                    "right": {"kind": "const", "value": 0}
+                  }
+                ]
+              },
+              "then": {"kind": "const", "value": [0, 0.25, 1.1]},
+              "else": {"kind": "const", "value": null}
+            }
+          },
+          {
+            "kind": "label",
+            "id": "heading-against",
+            "role": "info",
+            "text": {
+              "native": {"en": "Extrudes against the direction", "de": "Extrudiert gegen die Richtung"},
+              "reuse": {"en": "Extrudes against the direction", "de": "Extrudiert gegen die Richtung"}
+            },
+            "position": {
+              "kind": "if",
+              "condition": {
+                "kind": "all",
+                "args": [
+                  {"kind": "exists", "target": {"root": "context", "segments": [{"kind": "field", "name": "distance"}]}},
+                  {
+                    "kind": "binop",
+                    "operation": "!=",
+                    "left": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "distance"}]},
+                    "right": {"kind": "const", "value": 0}
+                  },
+                  {
+                    "kind": "not",
+                    "arg": {
+                      "kind": "binop",
+                      "operation": ">",
+                      "left": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "distance"}]},
+                      "right": {"kind": "const", "value": 0}
+                    }
+                  }
+                ]
+              },
+              "then": {"kind": "const", "value": [0, 0.25, 1.1]},
+              "else": {"kind": "const", "value": null}
+            }
+          }
+        ]
+      },
+      {
+        "state": "pick_direction",
+        "items": [
+          {
+            "kind": "label",
+            "id": "pick_direction-prompt",
+            "role": "prompt",
+            "text": {
+              "native": {
+                "en": "Click the extrusion direction",
+                "de": "Extrusionsrichtung anklicken"
+              },
+              "reuse": {
+                "en": "Click the extrusion direction",
+                "de": "Extrusionsrichtung anklicken"
+              }
+            },
+            "position": {"kind": "const", "value": [0, 0.25, 1.55]}
+          },
+          {
+            "kind": "segment",
+            "id": "new-direction",
+            "role": "preview",
+            "from": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "origin"}]},
+            "to": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cursor"}]}
+          },
+          {
+            "kind": "point",
+            "id": "direction-cursor",
+            "role": "cursor",
+            "position": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cursor"}]}
+          }
+        ]
+      }
+    ]
+  },
+  "interaction": {
+    "spatialGroundPick": true,
+    "pickDisabledStates": ["idle", "select_curves_to_extrude", "committed"],
+    "groundPointerMoveStates": ["pick_direction"],
+    "heightDragStates": [],
+    "verticalRodStates": ["extrusion_distance"],
+    "heightConfirmState": null,
+    "lengthEntry": [{"state": "extrusion_distance", "anchor": "origin", "field": "cursor", "control": "stepper", "min": 0, "step": 0.1, "unit": "m"}]
+  },
+  "commit": {
+    "when": "hasExtrusionReady",
+    "fromStates": ["committed"],
+    "operation": {
+      "kind": "action",
+      "action": "command.finish",
+      "params": {"commandId": {"kind": "const", "value": "surface.extrudeCrv"}, "resultKind": {"kind": "const", "value": "extrusion"}}
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "building.wall.constructWallFromBottomAndTop",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Construct Wall From Bottom And Top", "de": "Wand aus Unter- und Oberkante konstruieren" },
+    "reuse": { "en": "Construct Wall From Bottom And Top", "de": "Wand aus Unter- und Oberkante konstruieren" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

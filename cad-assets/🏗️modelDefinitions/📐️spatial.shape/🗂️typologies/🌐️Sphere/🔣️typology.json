@@ -1,0 +1,16 @@
+{
+  "schema": "spatial.typology",
+  "id": "spatial.shape.solid.sphere",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Sphere", "de": "Kugel" },
+    "reuse": { "en": "Sphere", "de": "Kugel" }
+  },
+  "description": {
+    "native": { "en": "Typology produced by solid.sphere.", "de": "Typologie, die von solid.sphere erzeugt wird." },
+    "reuse": { "en": "Typology produced by solid.sphere.", "de": "Typologie, die von solid.sphere erzeugt wird." }
+  },
+  "actions": ["command.finish", "command.addPoint"],
+  "interactions": ["solid.sphere"],
+  "primitiveKinds": ["solid"]
+}

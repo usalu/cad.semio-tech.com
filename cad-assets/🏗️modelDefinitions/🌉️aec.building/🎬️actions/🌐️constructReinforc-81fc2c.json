@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "structure.structure.constructReinforcedConcreteExternalWallFromSurface",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Construct Reinforced Concrete External Wall From Surface", "de": "Stahlbeton-Außenwand aus Fläche konstruieren" },
+    "reuse": { "en": "Construct Reinforced Concrete External Wall From Surface", "de": "Stahlbeton-Außenwand aus Fläche konstruieren" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

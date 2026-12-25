@@ -1,0 +1,14 @@
+{
+  "schema": "spatial.modelDefinition",
+  "id": "aec.building",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "General Building", "de": "Allgemeines Gebäude" },
+    "reuse": { "en": "General Building", "de": "Allgemeines Gebäude" }
+  },
+  "description": {
+    "native": { "en": "General building typologies and their placement interactions.", "de": "Allgemeine Gebäudetypologien und ihre Platzierungsinteraktionen." },
+    "reuse": { "en": "General building typologies and their placement interactions.", "de": "Allgemeine Gebäudetypologien und ihre Platzierungsinteraktionen." }
+  },
+  "kinds": ["typology"]
+}

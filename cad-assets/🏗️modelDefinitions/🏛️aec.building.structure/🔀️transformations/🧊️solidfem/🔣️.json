@@ -1,0 +1,20 @@
+{
+  "schema": "spatial.transformation",
+  "id": "solidfem",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Solid FEM", "de": "FEM-Volumen" },
+    "reuse": { "en": "Solid FEM", "de": "FEM-Volumen" }
+  },
+  "description": {
+    "native": { "en": "Derives solid FEM typology objects from spatial.shape geometry.", "de": "Leitet Objekte der Volumen-FEM-Typologie aus der Geometrie von spatial.shape ab." },
+    "reuse": { "en": "Derives solid FEM typology objects from spatial.shape geometry.", "de": "Leitet Objekte der Volumen-FEM-Typologie aus der Geometrie von spatial.shape ab." }
+  },
+  "source": {
+    "modelDefinition": "spatial.shape"
+  },
+  "target": {
+    "modelDefinition": "aec.building.structure"
+  },
+  "typologies": ["structure.solidfem.solidelement"]
+}

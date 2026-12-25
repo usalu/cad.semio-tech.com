@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "transform.mirror",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Mirror", "de": "Spiegeln" },
+    "reuse": { "en": "Mirror", "de": "Spiegeln" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

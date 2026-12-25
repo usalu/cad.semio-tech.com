@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "structure.solidfem.constructSolidElementFromCurveAndHeight",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Construct Solid Element From Curve And Height", "de": "Volumenelement aus Kurve und Höhe konstruieren" },
+    "reuse": { "en": "Construct Solid Element From Curve And Height", "de": "Volumenelement aus Kurve und Höhe konstruieren" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "energy.energy.constructRoofFromCurveAndHeight",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Construct Roof From Curve And Height", "de": "Dach aus Kurve und Höhe konstruieren" },
+    "reuse": { "en": "Construct Roof From Curve And Height", "de": "Dach aus Kurve und Höhe konstruieren" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

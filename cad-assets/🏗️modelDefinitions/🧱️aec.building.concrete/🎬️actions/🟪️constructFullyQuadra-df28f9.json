@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "building.mushroomcolumn.constructFullyQuadraticMushroomColumn",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Construct Fully Quadratic Mushroom Column", "de": "Vollständig quadratische Pilzstütze konstruieren" },
+    "reuse": { "en": "Construct Fully Quadratic Mushroom Column", "de": "Vollständig quadratische Pilzstütze konstruieren" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

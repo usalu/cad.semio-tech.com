@@ -1,0 +1,16 @@
+{
+  "schema": "spatial.typology",
+  "id": "spatial.shape.surface.network-srf",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Network Surface", "de": "Netzfläche" },
+    "reuse": { "en": "Network Surface", "de": "Netzfläche" }
+  },
+  "description": {
+    "native": { "en": "Typology produced by surface.network-srf.", "de": "Typologie, die von surface.network-srf erzeugt wird." },
+    "reuse": { "en": "Typology produced by surface.network-srf.", "de": "Typologie, die von surface.network-srf erzeugt wird." }
+  },
+  "actions": ["command.finish", "command.addSelection"],
+  "interactions": ["surface.networkSrf"],
+  "primitiveKinds": ["surface"]
+}

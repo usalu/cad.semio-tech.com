@@ -1,0 +1,963 @@
+{
+  "schema": "spatial.interaction",
+  "id": "surface.loft",
+  "version": "1.0.0",
+  "label": {"native": {"en": "Loft", "de": "Loft"}, "reuse": {"en": "Loft", "de": "Loft"}},
+  "key": "f",
+  "produces": {"typology": "spatial.shape.surface.loft"},
+  "interaction": {
+    "spatialGroundPick": false,
+    "pickDisabledStates": ["idle", "committed"],
+    "groundPointerMoveStates": [],
+    "heightDragStates": [],
+    "verticalRodStates": [],
+    "heightConfirmState": null
+  },
+  "definitions": [
+    {"name": "sections", "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "wires"}]}},
+    {
+      "name": "sectionCount",
+      "value": {
+        "kind": "if",
+        "condition": {"kind": "exists", "target": {"root": "context", "segments": [{"kind": "field", "name": "wires"}]}},
+        "then": {"kind": "call", "function": "count", "args": [{"kind": "definition", "name": "sections"}]},
+        "else": {"kind": "const", "value": 0}
+      }
+    },
+    {"name": "isClosedLoft", "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "closed"}]}},
+    {"name": "isRuled", "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "ruled"}]}},
+    {
+      "name": "closedFlag",
+      "value": {
+        "kind": "if",
+        "condition": {"kind": "definition", "name": "isClosedLoft"},
+        "then": {"kind": "const", "value": true},
+        "else": {"kind": "const", "value": false}
+      }
+    },
+    {
+      "name": "ruledFlag",
+      "value": {
+        "kind": "if",
+        "condition": {"kind": "definition", "name": "isRuled"},
+        "then": {"kind": "const", "value": true},
+        "else": {"kind": "const", "value": false}
+      }
+    },
+    {
+      "name": "sectionsRequired",
+      "value": {
+        "kind": "if",
+        "condition": {"kind": "definition", "name": "isClosedLoft"},
+        "then": {"kind": "const", "value": 3},
+        "else": {"kind": "const", "value": 2}
+      }
+    },
+    {
+      "name": "sectionsStillNeeded",
+      "value": {
+        "kind": "call",
+        "function": "max",
+        "args": [
+          {"kind": "const", "value": 0},
+          {
+            "kind": "binop",
+            "operation": "-",
+            "left": {"kind": "definition", "name": "sectionsRequired"},
+            "right": {"kind": "definition", "name": "sectionCount"}
+          }
+        ]
+      }
+    },
+    {
+      "name": "enoughSections",
+      "value": {"kind": "binop", "operation": "==", "left": {"kind": "definition", "name": "sectionsStillNeeded"}, "right": {"kind": "const", "value": 0}}
+    },
+    {
+      "name": "sectionKinds",
+      "value": {
+        "kind": "sequence",
+        "count": {"kind": "definition", "name": "sectionCount"},
+        "index": "i",
+        "item": {
+          "kind": "if",
+          "condition": {
+            "kind": "call",
+            "function": "field",
+            "args": [
+              {"kind": "call", "function": "item", "args": [{"kind": "definition", "name": "sections"}, {"kind": "var", "name": "i"}]},
+              {"kind": "const", "value": "closed"}
+            ]
+          },
+          "then": {"kind": "const", "value": 1},
+          "else": {
+            "kind": "if",
+            "condition": {
+              "kind": "call",
+              "function": "field",
+              "args": [
+                {"kind": "call", "function": "item", "args": [{"kind": "definition", "name": "sections"}, {"kind": "var", "name": "i"}]},
+                {"kind": "const", "value": "start"}
+              ]
+            },
+            "then": {"kind": "const", "value": 0},
+            "else": {"kind": "const", "value": -1}
+          }
+        }
+      }
+    },
+    {
+      "name": "sectionsAlike",
+      "value": {
+        "kind": "any",
+        "args": [
+          {
+            "kind": "binop",
+            "operation": "==",
+            "left": {"kind": "definition", "name": "sectionKinds"},
+            "right": {"kind": "sequence", "count": {"kind": "definition", "name": "sectionCount"}, "index": "i", "item": {"kind": "const", "value": 1}}
+          },
+          {
+            "kind": "binop",
+            "operation": "==",
+            "left": {"kind": "definition", "name": "sectionKinds"},
+            "right": {"kind": "sequence", "count": {"kind": "definition", "name": "sectionCount"}, "index": "i", "item": {"kind": "const", "value": 0}}
+          }
+        ]
+      }
+    },
+    {
+      "name": "sectionStarts",
+      "value": {
+        "kind": "sequence",
+        "count": {"kind": "definition", "name": "sectionCount"},
+        "index": "i",
+        "item": {
+          "kind": "call",
+          "function": "field",
+          "args": [
+            {"kind": "call", "function": "item", "args": [{"kind": "definition", "name": "sections"}, {"kind": "var", "name": "i"}]},
+            {"kind": "const", "value": "start"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "orderPath",
+      "value": {
+        "kind": "sequence",
+        "count": {
+          "kind": "if",
+          "condition": {"kind": "all", "args": [{"kind": "definition", "name": "isClosedLoft"}, {"kind": "definition", "name": "enoughSections"}]},
+          "then": {"kind": "binop", "operation": "+", "left": {"kind": "definition", "name": "sectionCount"}, "right": {"kind": "const", "value": 1}},
+          "else": {"kind": "definition", "name": "sectionCount"}
+        },
+        "index": "i",
+        "item": {
+          "kind": "call",
+          "function": "item",
+          "args": [
+            {"kind": "definition", "name": "sectionStarts"},
+            {
+              "kind": "if",
+              "condition": {"kind": "binop", "operation": "<", "left": {"kind": "var", "name": "i"}, "right": {"kind": "definition", "name": "sectionCount"}},
+              "then": {"kind": "var", "name": "i"},
+              "else": {"kind": "const", "value": 0}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "isMixed",
+      "value": {
+        "kind": "all",
+        "args": [
+          {"kind": "binop", "operation": ">=", "left": {"kind": "definition", "name": "sectionCount"}, "right": {"kind": "const", "value": 2}},
+          {"kind": "not", "arg": {"kind": "definition", "name": "sectionsAlike"}}
+        ]
+      }
+    },
+    {
+      "name": "shortHintAnchor",
+      "value": {
+        "kind": "if",
+        "condition": {"kind": "definition", "name": "enoughSections"},
+        "then": {"kind": "const", "value": null},
+        "else": {"kind": "const", "value": [0, 0, 0.95]}
+      }
+    },
+    {
+      "name": "mixedHintAnchor",
+      "value": {
+        "kind": "if",
+        "condition": {"kind": "definition", "name": "isMixed"},
+        "then": {"kind": "const", "value": [0, 0, 1.3]},
+        "else": {"kind": "const", "value": null}
+      }
+    },
+    {
+      "name": "closedHintAnchor",
+      "value": {
+        "kind": "if",
+        "condition": {"kind": "definition", "name": "isClosedLoft"},
+        "then": {"kind": "const", "value": [0, 0, 1.65]},
+        "else": {"kind": "const", "value": null}
+      }
+    },
+    {
+      "name": "ruledHintAnchor",
+      "value": {
+        "kind": "if",
+        "condition": {"kind": "definition", "name": "isRuled"},
+        "then": {"kind": "const", "value": [0, 0, 2]},
+        "else": {"kind": "const", "value": null}
+      }
+    },
+    {
+      "name": "resultAnchor",
+      "value": {
+        "kind": "if",
+        "condition": {"kind": "definition", "name": "enoughSections"},
+        "then": {"kind": "const", "value": [0, 0, 2.35]},
+        "else": {"kind": "const", "value": null}
+      }
+    },
+    {
+      "name": "curveIds",
+      "value": {
+        "kind": "sequence",
+        "count": {
+          "kind": "if",
+          "condition": {"kind": "exists", "target": {"root": "context", "segments": [{"kind": "field", "name": "curves"}]}},
+          "then": {"kind": "call", "function": "count", "args": [{"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]}]},
+          "else": {"kind": "const", "value": 0}
+        },
+        "index": "i",
+        "item": {
+          "kind": "call",
+          "function": "field",
+          "args": [
+            {
+              "kind": "call",
+              "function": "item",
+              "args": [{"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]}, {"kind": "var", "name": "i"}]
+            },
+            {"kind": "const", "value": "id"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "sectionNumbers",
+      "value": {
+        "kind": "sequence",
+        "count": {"kind": "definition", "name": "sectionCount"},
+        "index": "i",
+        "item": {
+          "kind": "object",
+          "fields": {
+            "position": {"kind": "call", "function": "item", "args": [{"kind": "definition", "name": "sectionStarts"}, {"kind": "var", "name": "i"}]},
+            "value": {"kind": "binop", "operation": "+", "left": {"kind": "var", "name": "i"}, "right": {"kind": "const", "value": 1}}
+          }
+        }
+      }
+    }
+  ],
+  "guards": [
+    {"name": "canLoft", "expr": {"kind": "all", "args": [{"kind": "definition", "name": "enoughSections"}, {"kind": "definition", "name": "sectionsAlike"}]}}
+  ],
+  "machine": {
+    "initial": "idle",
+    "states": [
+      {
+        "name": "idle",
+        "on": [
+          {
+            "event": "start",
+            "transitions": [
+              {
+                "target": "select_curves_to_loft",
+                "key": "s",
+                "label": {"native": {"en": "Start", "de": "Start"}, "reuse": {"en": "Start", "de": "Start"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+                    "value": {"kind": "const", "value": [0, 0, 0]}
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "points"}]},
+                    "value": {"kind": "const", "value": []}
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "targets"}]},
+                    "value": {"kind": "const", "value": []}
+                  },
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "curves"}]}},
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "wires"}]}},
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "closed"}]}},
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "ruled"}]}}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "select_curves_to_loft",
+        "selection": {
+          "accept": ["wire", "edge"],
+          "multiple": true,
+          "prompt": {
+            "native": {
+              "en": "Select two or more section curves in loft order, then press Enter",
+              "de": "Zwei oder mehr Schnittkurven in Loft-Reihenfolge wählen, dann Enter drücken"
+            },
+            "reuse": {
+              "en": "Select two or more section curves in loft order, then press Enter",
+              "de": "Zwei oder mehr Schnittkurven in Loft-Reihenfolge wählen, dann Enter drücken"
+            }
+          }
+        },
+        "on": [
+          {
+            "event": "selection.changed",
+            "transitions": [
+              {
+                "target": "select_curves_to_loft",
+                "key": "s",
+                "label": {"native": {"en": "Take selection", "de": "Auswahl übernehmen"}, "reuse": {"en": "Take selection", "de": "Auswahl übernehmen"}},
+                "effects": [
+                  {
+                    "mutation": "action",
+                    "action": "command.addSelection",
+                    "params": {
+                      "field": {"kind": "const", "value": "curves"},
+                      "targets": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "targets"}]}
+                    }
+                  },
+                  {
+                    "mutation": "scene.wires",
+                    "selection": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]},
+                    "assignTo": {"root": "context", "segments": [{"kind": "field", "name": "wires"}]}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "confirm",
+            "transitions": [
+              {
+                "target": "adjust_curve_seams",
+                "guard": "canLoft",
+                "key": "f",
+                "label": {"native": {"en": "Continue", "de": "Weiter"}, "reuse": {"en": "Continue", "de": "Weiter"}}
+              }
+            ]
+          },
+          {
+            "event": "contextmenu",
+            "transitions": [
+              {
+                "target": "adjust_curve_seams",
+                "guard": "canLoft",
+                "key": "RightClick",
+                "label": {"native": {"en": "Continue", "de": "Weiter"}, "reuse": {"en": "Continue", "de": "Weiter"}}
+              }
+            ]
+          },
+          {
+            "event": "undo.pick",
+            "transitions": [
+              {
+                "target": "idle",
+                "key": "u",
+                "label": {"native": {"en": "Back one step", "de": "Einen Schritt zurück"}, "reuse": {"en": "Back one step", "de": "Einen Schritt zurück"}}
+              }
+            ]
+          },
+          {
+            "event": "mode.closed",
+            "transitions": [
+              {
+                "key": "c",
+                "label": {
+                  "native": {"en": "Closed loft on/off", "de": "Geschlossener Loft ein/aus"},
+                  "reuse": {"en": "Closed loft on/off", "de": "Geschlossener Loft ein/aus"}
+                },
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "closed"}]},
+                    "value": {"kind": "not", "arg": {"kind": "definition", "name": "isClosedLoft"}}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "mode.ruled",
+            "transitions": [
+              {
+                "key": "l",
+                "label": {"native": {"en": "Ruled loft on/off", "de": "Regelfläche ein/aus"}, "reuse": {"en": "Ruled loft on/off", "de": "Regelfläche ein/aus"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "ruled"}]},
+                    "value": {"kind": "not", "arg": {"kind": "definition", "name": "isRuled"}}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "cancel",
+            "transitions": [
+              {"target": "idle", "key": "x", "label": {"native": {"en": "Cancel", "de": "Abbrechen"}, "reuse": {"en": "Cancel", "de": "Abbrechen"}}}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "adjust_curve_seams",
+        "on": [
+          {
+            "event": "adjust",
+            "transitions": [
+              {
+                "target": "adjust_curve_seams",
+                "key": "r",
+                "label": {
+                  "native": {"en": "Reverse section order", "de": "Reihenfolge umkehren"},
+                  "reuse": {"en": "Reverse section order", "de": "Reihenfolge umkehren"}
+                },
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "curves"}]},
+                    "value": {
+                      "kind": "sequence",
+                      "count": {"kind": "definition", "name": "sectionCount"},
+                      "index": "i",
+                      "item": {
+                        "kind": "call",
+                        "function": "item",
+                        "args": [
+                          {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]},
+                          {
+                            "kind": "binop",
+                            "operation": "-",
+                            "left": {
+                              "kind": "binop",
+                              "operation": "-",
+                              "left": {"kind": "definition", "name": "sectionCount"},
+                              "right": {"kind": "const", "value": 1}
+                            },
+                            "right": {"kind": "var", "name": "i"}
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "mutation": "scene.wires",
+                    "selection": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]},
+                    "assignTo": {"root": "context", "segments": [{"kind": "field", "name": "wires"}]}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "confirm",
+            "transitions": [
+              {
+                "target": "loft_options_dialog",
+                "key": "f",
+                "label": {"native": {"en": "Continue", "de": "Weiter"}, "reuse": {"en": "Continue", "de": "Weiter"}}
+              }
+            ]
+          },
+          {
+            "event": "contextmenu",
+            "transitions": [
+              {
+                "target": "loft_options_dialog",
+                "key": "RightClick",
+                "label": {"native": {"en": "Continue", "de": "Weiter"}, "reuse": {"en": "Continue", "de": "Weiter"}}
+              }
+            ]
+          },
+          {
+            "event": "undo.pick",
+            "transitions": [
+              {
+                "target": "select_curves_to_loft",
+                "key": "u",
+                "label": {"native": {"en": "Back one step", "de": "Einen Schritt zurück"}, "reuse": {"en": "Back one step", "de": "Einen Schritt zurück"}}
+              }
+            ]
+          },
+          {
+            "event": "mode.closed",
+            "transitions": [
+              {
+                "key": "c",
+                "label": {
+                  "native": {"en": "Closed loft on/off", "de": "Geschlossener Loft ein/aus"},
+                  "reuse": {"en": "Closed loft on/off", "de": "Geschlossener Loft ein/aus"}
+                },
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "closed"}]},
+                    "value": {"kind": "not", "arg": {"kind": "definition", "name": "isClosedLoft"}}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "mode.ruled",
+            "transitions": [
+              {
+                "key": "l",
+                "label": {"native": {"en": "Ruled loft on/off", "de": "Regelfläche ein/aus"}, "reuse": {"en": "Ruled loft on/off", "de": "Regelfläche ein/aus"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "ruled"}]},
+                    "value": {"kind": "not", "arg": {"kind": "definition", "name": "isRuled"}}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "cancel",
+            "transitions": [
+              {"target": "idle", "key": "x", "label": {"native": {"en": "Cancel", "de": "Abbrechen"}, "reuse": {"en": "Cancel", "de": "Abbrechen"}}}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "loft_options_dialog",
+        "on": [
+          {
+            "event": "dialog.ok",
+            "transitions": [
+              {
+                "target": "committed",
+                "guard": "canLoft",
+                "label": {"native": {"en": "Create", "de": "Erstellen"}, "reuse": {"en": "Create", "de": "Erstellen"}}
+              }
+            ]
+          },
+          {
+            "event": "confirm",
+            "transitions": [
+              {
+                "target": "committed",
+                "guard": "canLoft",
+                "key": "f",
+                "label": {"native": {"en": "Create", "de": "Erstellen"}, "reuse": {"en": "Create", "de": "Erstellen"}}
+              }
+            ]
+          },
+          {
+            "event": "undo.pick",
+            "transitions": [
+              {
+                "target": "adjust_curve_seams",
+                "key": "u",
+                "label": {"native": {"en": "Back one step", "de": "Einen Schritt zurück"}, "reuse": {"en": "Back one step", "de": "Einen Schritt zurück"}}
+              }
+            ]
+          },
+          {
+            "event": "mode.closed",
+            "transitions": [
+              {
+                "key": "c",
+                "label": {
+                  "native": {"en": "Closed loft on/off", "de": "Geschlossener Loft ein/aus"},
+                  "reuse": {"en": "Closed loft on/off", "de": "Geschlossener Loft ein/aus"}
+                },
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "closed"}]},
+                    "value": {"kind": "not", "arg": {"kind": "definition", "name": "isClosedLoft"}}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "mode.ruled",
+            "transitions": [
+              {
+                "key": "l",
+                "label": {"native": {"en": "Ruled loft on/off", "de": "Regelfläche ein/aus"}, "reuse": {"en": "Ruled loft on/off", "de": "Regelfläche ein/aus"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "ruled"}]},
+                    "value": {"kind": "not", "arg": {"kind": "definition", "name": "isRuled"}}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "cancel",
+            "transitions": [
+              {"target": "idle", "key": "x", "label": {"native": {"en": "Cancel", "de": "Abbrechen"}, "reuse": {"en": "Cancel", "de": "Abbrechen"}}}
+            ]
+          }
+        ]
+      },
+      {"name": "committed", "final": true}
+    ]
+  },
+  "display": {
+    "states": [
+      {
+        "state": "select_curves_to_loft",
+        "items": [
+          {
+            "kind": "label",
+            "id": "prompt",
+            "role": "prompt",
+            "text": {
+              "native": {
+                "en": "Select the section curves in loft order, then press Enter",
+                "de": "Schnittkurven in Loft-Reihenfolge wählen, dann Enter drücken"
+              },
+              "reuse": {"en": "Select the section curves in loft order, then press Enter", "de": "Schnittkurven in Loft-Reihenfolge wählen, dann Enter drücken"}
+            },
+            "position": {"kind": "const", "value": [0, 0, 0.6]}
+          },
+          {
+            "kind": "entity-highlight",
+            "id": "section-curves",
+            "role": "preview",
+            "geometryEntityKind": "wire",
+            "entityId": {"kind": "definition", "name": "curveIds"}
+          },
+          {"kind": "polyline", "id": "section-order", "role": "guide", "points": {"kind": "definition", "name": "orderPath"}, "closed": false, "filled": false},
+          {"kind": "markers", "id": "section-numbers", "role": "index", "items": {"kind": "definition", "name": "sectionNumbers"}},
+          {
+            "kind": "readout",
+            "id": "info",
+            "rows": [
+              {
+                "id": "sections",
+                "label": {"native": {"en": "Section curves", "de": "Schnittkurven"}, "reuse": {"en": "Section curves", "de": "Schnittkurven"}},
+                "value": {"kind": "definition", "name": "sectionCount"},
+                "quantity": "count"
+              },
+              {
+                "id": "missing",
+                "label": {"native": {"en": "Still needed", "de": "Noch benötigt"}, "reuse": {"en": "Still needed", "de": "Noch benötigt"}},
+                "value": {"kind": "definition", "name": "sectionsStillNeeded"},
+                "quantity": "count",
+                "tone": {
+                  "kind": "if",
+                  "condition": {"kind": "definition", "name": "enoughSections"},
+                  "then": {"kind": "const", "value": "good"},
+                  "else": {"kind": "const", "value": "warning"}
+                }
+              }
+            ]
+          },
+          {
+            "kind": "label",
+            "id": "missing",
+            "role": "hint",
+            "text": {
+              "native": {
+                "en": "A loft needs at least {r} separate curves; {n} still needed",
+                "de": "Ein Loft braucht mindestens {r} getrennte Kurven; noch {n} nötig"
+              },
+              "reuse": {
+                "en": "A loft needs at least {r} separate curves; {n} still needed",
+                "de": "Ein Loft braucht mindestens {r} getrennte Kurven; noch {n} nötig"
+              }
+            },
+            "position": {"kind": "definition", "name": "shortHintAnchor"},
+            "tone": {"kind": "const", "value": "warning"},
+            "values": {
+              "r": {"value": {"kind": "definition", "name": "sectionsRequired"}, "quantity": "count"},
+              "n": {"value": {"kind": "definition", "name": "sectionsStillNeeded"}, "quantity": "count"}
+            }
+          },
+          {
+            "kind": "label",
+            "id": "mixed",
+            "role": "hint",
+            "text": {
+              "native": {
+                "en": "Sections must be all closed or all open, without branches",
+                "de": "Schnitte müssen alle geschlossen oder alle offen sein, ohne Verzweigungen"
+              },
+              "reuse": {
+                "en": "Sections must be all closed or all open, without branches",
+                "de": "Schnitte müssen alle geschlossen oder alle offen sein, ohne Verzweigungen"
+              }
+            },
+            "position": {"kind": "definition", "name": "mixedHintAnchor"},
+            "tone": {"kind": "const", "value": "warning"}
+          },
+          {
+            "kind": "label",
+            "id": "closed",
+            "role": "hint",
+            "text": {"native": {"en": "Closed loft (C)", "de": "Geschlossener Loft (C)"}, "reuse": {"en": "Closed loft (C)", "de": "Geschlossener Loft (C)"}},
+            "position": {"kind": "definition", "name": "closedHintAnchor"},
+            "tone": {"kind": "const", "value": "neutral"}
+          },
+          {
+            "kind": "label",
+            "id": "ruled",
+            "role": "hint",
+            "text": {
+              "native": {"en": "Ruled: straight between the sections (L)", "de": "Regelfläche: gerade zwischen den Schnitten (L)"},
+              "reuse": {"en": "Ruled: straight between the sections (L)", "de": "Regelfläche: gerade zwischen den Schnitten (L)"}
+            },
+            "position": {"kind": "definition", "name": "ruledHintAnchor"},
+            "tone": {"kind": "const", "value": "neutral"}
+          }
+        ]
+      },
+      {
+        "state": "adjust_curve_seams",
+        "items": [
+          {
+            "kind": "label",
+            "id": "prompt",
+            "role": "prompt",
+            "text": {
+              "native": {
+                "en": "Check the order, then press Enter",
+                "de": "Reihenfolge prüfen, dann Enter drücken"
+              },
+              "reuse": {
+                "en": "Check the order, then press Enter",
+                "de": "Reihenfolge prüfen, dann Enter drücken"
+              }
+            },
+            "position": {"kind": "const", "value": [0, 0, 0.6]}
+          },
+          {
+            "kind": "entity-highlight",
+            "id": "section-curves",
+            "role": "preview",
+            "geometryEntityKind": "wire",
+            "entityId": {"kind": "definition", "name": "curveIds"}
+          },
+          {"kind": "polyline", "id": "section-order", "role": "guide", "points": {"kind": "definition", "name": "orderPath"}, "closed": false, "filled": false},
+          {"kind": "markers", "id": "section-numbers", "role": "index", "items": {"kind": "definition", "name": "sectionNumbers"}},
+          {
+            "kind": "readout",
+            "id": "info",
+            "rows": [
+              {
+                "id": "sections",
+                "label": {"native": {"en": "Section curves", "de": "Schnittkurven"}, "reuse": {"en": "Section curves", "de": "Schnittkurven"}},
+                "value": {"kind": "definition", "name": "sectionCount"},
+                "quantity": "count"
+              }
+            ]
+          },
+          {
+            "kind": "label",
+            "id": "missing",
+            "role": "hint",
+            "text": {
+              "native": {
+                "en": "A loft needs at least {r} separate curves; {n} still needed",
+                "de": "Ein Loft braucht mindestens {r} getrennte Kurven; noch {n} nötig"
+              },
+              "reuse": {
+                "en": "A loft needs at least {r} separate curves; {n} still needed",
+                "de": "Ein Loft braucht mindestens {r} getrennte Kurven; noch {n} nötig"
+              }
+            },
+            "position": {"kind": "definition", "name": "shortHintAnchor"},
+            "tone": {"kind": "const", "value": "warning"},
+            "values": {
+              "r": {"value": {"kind": "definition", "name": "sectionsRequired"}, "quantity": "count"},
+              "n": {"value": {"kind": "definition", "name": "sectionsStillNeeded"}, "quantity": "count"}
+            }
+          },
+          {
+            "kind": "label",
+            "id": "mixed",
+            "role": "hint",
+            "text": {
+              "native": {
+                "en": "Sections must be all closed or all open, without branches",
+                "de": "Schnitte müssen alle geschlossen oder alle offen sein, ohne Verzweigungen"
+              },
+              "reuse": {
+                "en": "Sections must be all closed or all open, without branches",
+                "de": "Schnitte müssen alle geschlossen oder alle offen sein, ohne Verzweigungen"
+              }
+            },
+            "position": {"kind": "definition", "name": "mixedHintAnchor"},
+            "tone": {"kind": "const", "value": "warning"}
+          },
+          {
+            "kind": "label",
+            "id": "closed",
+            "role": "hint",
+            "text": {"native": {"en": "Closed loft (C)", "de": "Geschlossener Loft (C)"}, "reuse": {"en": "Closed loft (C)", "de": "Geschlossener Loft (C)"}},
+            "position": {"kind": "definition", "name": "closedHintAnchor"},
+            "tone": {"kind": "const", "value": "neutral"}
+          },
+          {
+            "kind": "label",
+            "id": "ruled",
+            "role": "hint",
+            "text": {
+              "native": {"en": "Ruled: straight between the sections (L)", "de": "Regelfläche: gerade zwischen den Schnitten (L)"},
+              "reuse": {"en": "Ruled: straight between the sections (L)", "de": "Regelfläche: gerade zwischen den Schnitten (L)"}
+            },
+            "position": {"kind": "definition", "name": "ruledHintAnchor"},
+            "tone": {"kind": "const", "value": "neutral"}
+          }
+        ]
+      },
+      {
+        "state": "loft_options_dialog",
+        "items": [
+          {
+            "kind": "label",
+            "id": "prompt",
+            "role": "prompt",
+            "text": {
+              "native": {"en": "Click or press Enter to create the loft", "de": "Klicken oder Enter drücken, um den Loft zu erzeugen"},
+              "reuse": {"en": "Click or press Enter to create the loft", "de": "Klicken oder Enter drücken, um den Loft zu erzeugen"}
+            },
+            "position": {"kind": "const", "value": [0, 0, 0.6]}
+          },
+          {
+            "kind": "entity-highlight",
+            "id": "section-curves",
+            "role": "preview",
+            "geometryEntityKind": "wire",
+            "entityId": {"kind": "definition", "name": "curveIds"}
+          },
+          {"kind": "polyline", "id": "section-order", "role": "guide", "points": {"kind": "definition", "name": "orderPath"}, "closed": false, "filled": false},
+          {"kind": "markers", "id": "section-numbers", "role": "index", "items": {"kind": "definition", "name": "sectionNumbers"}},
+          {
+            "kind": "readout",
+            "id": "info",
+            "rows": [
+              {
+                "id": "sections",
+                "label": {"native": {"en": "Section curves", "de": "Schnittkurven"}, "reuse": {"en": "Section curves", "de": "Schnittkurven"}},
+                "value": {"kind": "definition", "name": "sectionCount"},
+                "quantity": "count"
+              }
+            ]
+          },
+          {
+            "kind": "label",
+            "id": "missing",
+            "role": "hint",
+            "text": {
+              "native": {
+                "en": "A loft needs at least {r} separate curves; {n} still needed",
+                "de": "Ein Loft braucht mindestens {r} getrennte Kurven; noch {n} nötig"
+              },
+              "reuse": {
+                "en": "A loft needs at least {r} separate curves; {n} still needed",
+                "de": "Ein Loft braucht mindestens {r} getrennte Kurven; noch {n} nötig"
+              }
+            },
+            "position": {"kind": "definition", "name": "shortHintAnchor"},
+            "tone": {"kind": "const", "value": "warning"},
+            "values": {
+              "r": {"value": {"kind": "definition", "name": "sectionsRequired"}, "quantity": "count"},
+              "n": {"value": {"kind": "definition", "name": "sectionsStillNeeded"}, "quantity": "count"}
+            }
+          },
+          {
+            "kind": "label",
+            "id": "mixed",
+            "role": "hint",
+            "text": {
+              "native": {
+                "en": "Sections must be all closed or all open, without branches",
+                "de": "Schnitte müssen alle geschlossen oder alle offen sein, ohne Verzweigungen"
+              },
+              "reuse": {
+                "en": "Sections must be all closed or all open, without branches",
+                "de": "Schnitte müssen alle geschlossen oder alle offen sein, ohne Verzweigungen"
+              }
+            },
+            "position": {"kind": "definition", "name": "mixedHintAnchor"},
+            "tone": {"kind": "const", "value": "warning"}
+          },
+          {
+            "kind": "label",
+            "id": "closed",
+            "role": "hint",
+            "text": {"native": {"en": "Closed loft (C)", "de": "Geschlossener Loft (C)"}, "reuse": {"en": "Closed loft (C)", "de": "Geschlossener Loft (C)"}},
+            "position": {"kind": "definition", "name": "closedHintAnchor"},
+            "tone": {"kind": "const", "value": "neutral"}
+          },
+          {
+            "kind": "label",
+            "id": "ruled",
+            "role": "hint",
+            "text": {
+              "native": {"en": "Ruled: straight between the sections (L)", "de": "Regelfläche: gerade zwischen den Schnitten (L)"},
+              "reuse": {"en": "Ruled: straight between the sections (L)", "de": "Regelfläche: gerade zwischen den Schnitten (L)"}
+            },
+            "position": {"kind": "definition", "name": "ruledHintAnchor"},
+            "tone": {"kind": "const", "value": "neutral"}
+          },
+          {
+            "kind": "label",
+            "id": "result",
+            "role": "hint",
+            "text": {
+              "native": {
+                "en": "The loft runs through the sections in this order; the curves stay",
+                "de": "Der Loft läuft in dieser Reihenfolge durch die Schnitte; die Kurven bleiben erhalten"
+              },
+              "reuse": {
+                "en": "The loft runs through the sections in this order; the curves stay",
+                "de": "Der Loft läuft in dieser Reihenfolge durch die Schnitte; die Kurven bleiben erhalten"
+              }
+            },
+            "position": {"kind": "definition", "name": "resultAnchor"},
+            "tone": {"kind": "const", "value": "neutral"}
+          }
+        ]
+      }
+    ]
+  },
+  "commit": {
+    "when": "canLoft",
+    "fromStates": ["committed"],
+    "operation": {
+      "kind": "action",
+      "action": "surface.loft",
+      "params": {
+        "sections": {"kind": "definition", "name": "sections"},
+        "closed": {"kind": "definition", "name": "closedFlag"},
+        "ruled": {"kind": "definition", "name": "ruledFlag"}
+      }
+    }
+  }
+}

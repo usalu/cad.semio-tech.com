@@ -1,0 +1,577 @@
+{
+  "schema": "spatial.interaction",
+  "id": "edit.split",
+  "version": "1.0.0",
+  "label": {"native": {"en": "Split", "de": "Teilen"}, "reuse": {"en": "Split", "de": "Teilen"}},
+  "key": "sp",
+  "produces": {"typology": "spatial.shape.edit.split"},
+  "definitions": [
+    {
+      "name": "groupsDiffer",
+      "value": {
+        "kind": "binop",
+        "operation": "!=",
+        "left": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cutters"}]},
+        "right": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "splitObjects"}]}
+      }
+    },
+    {
+      "name": "cutterCount",
+      "value": {
+        "kind": "if",
+        "condition": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cutters"}]},
+        "then": {"kind": "call", "function": "count", "args": [{"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cutters"}]}]},
+        "else": {"kind": "const", "value": 0}
+      }
+    },
+    {
+      "name": "cuttersReady",
+      "value": {
+        "kind": "all",
+        "args": [
+          {"kind": "binop", "operation": ">=", "left": {"kind": "definition", "name": "cutterCount"}, "right": {"kind": "const", "value": 1}},
+          {"kind": "definition", "name": "groupsDiffer"}
+        ]
+      }
+    },
+    {
+      "name": "cutterTone",
+      "value": {
+        "kind": "if",
+        "condition": {"kind": "binop", "operation": ">=", "left": {"kind": "definition", "name": "cutterCount"}, "right": {"kind": "const", "value": 1}},
+        "then": {"kind": "const", "value": "good"},
+        "else": {"kind": "const", "value": "warning"}
+      }
+    },
+    {
+      "name": "splitObjectCount",
+      "value": {
+        "kind": "if",
+        "condition": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "splitObjects"}]},
+        "then": {"kind": "call", "function": "count", "args": [{"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "splitObjects"}]}]},
+        "else": {"kind": "const", "value": 0}
+      }
+    }
+  ],
+  "guards": [
+    {
+      "name": "hasFirst",
+      "expr": {"kind": "binop", "operation": ">=", "left": {"kind": "definition", "name": "splitObjectCount"}, "right": {"kind": "const", "value": 1}}
+    },
+    {"name": "hasSecond", "expr": {"kind": "definition", "name": "cuttersReady"}},
+    {
+      "name": "freshPick",
+      "expr": {
+        "kind": "binop",
+        "operation": "!=",
+        "left": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "targets"}]},
+        "right": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "lastPick"}]}
+      }
+    }
+  ],
+  "machine": {
+    "initial": "idle",
+    "states": [
+      {
+        "name": "idle",
+        "on": [
+          {
+            "event": "start",
+            "transitions": [
+              {
+                "target": "select_objects_to_split",
+                "key": "s",
+                "label": {"native": {"en": "Start", "de": "Start"}, "reuse": {"en": "Start", "de": "Start"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+                    "value": {"kind": "const", "value": [0, 0, 0]}
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "points"}]},
+                    "value": {"kind": "const", "value": {}}
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "targets"}]},
+                    "value": {"kind": "const", "value": []}
+                  },
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "splitObjects"}]}},
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "lastPick"}]}},
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "cutters"}]}}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "select_objects_to_split",
+        "selection": {
+          "accept": ["edge", "wire", "face", "solid"],
+          "multiple": true,
+          "prompt": {
+            "native": {"en": "Select the objects to split", "de": "Zu teilende Objekte auswählen"},
+            "reuse": {"en": "Select the objects to split", "de": "Zu teilende Objekte auswählen"}
+          }
+        },
+        "on": [
+          {
+            "event": "selection.changed",
+            "transitions": [
+              {
+                "target": "select_objects_to_split",
+                "key": "s",
+                "label": {"native": {"en": "Select", "de": "Auswählen"}, "reuse": {"en": "Select", "de": "Auswählen"}},
+                "effects": [
+                  {
+                    "mutation": "action",
+                    "action": "command.addSelection",
+                    "params": {
+                      "field": {"kind": "const", "value": "splitObjects"},
+                      "targets": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "targets"}]}
+                    }
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "lastPick"}]},
+                    "value": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "targets"}]}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "confirm",
+            "transitions": [
+              {
+                "target": "select_cutting_objects",
+                "guard": "hasFirst",
+                "key": "f",
+                "label": {
+                  "native": {"en": "Next: second group", "de": "Weiter: zweite Gruppe"},
+                  "reuse": {"en": "Next: second group", "de": "Weiter: zweite Gruppe"}
+                }
+              }
+            ]
+          },
+          {
+            "event": "contextmenu",
+            "transitions": [
+              {
+                "target": "select_cutting_objects",
+                "guard": "hasFirst",
+                "key": "RightClick",
+                "label": {
+                  "native": {"en": "Next: second group", "de": "Weiter: zweite Gruppe"},
+                  "reuse": {"en": "Next: second group", "de": "Weiter: zweite Gruppe"}
+                }
+              }
+            ]
+          },
+          {
+            "event": "undo.pick",
+            "transitions": [
+              {
+                "target": "select_objects_to_split",
+                "key": "u",
+                "label": {"native": {"en": "Clear selection", "de": "Auswahl leeren"}, "reuse": {"en": "Clear selection", "de": "Auswahl leeren"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "splitObjects"}]},
+                    "value": {"kind": "const", "value": []}
+                  },
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "lastPick"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "event": "cancel",
+            "transitions": [
+              {"target": "idle", "key": "x", "label": {"native": {"en": "Cancel", "de": "Abbrechen"}, "reuse": {"en": "Cancel", "de": "Abbrechen"}}}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "select_cutting_objects",
+        "selection": {
+          "accept": ["edge", "wire", "face"],
+          "multiple": true,
+          "prompt": {
+            "native": {"en": "Select the cutting objects", "de": "Schneidobjekte auswählen"},
+            "reuse": {"en": "Select the cutting objects", "de": "Schneidobjekte auswählen"}
+          }
+        },
+        "on": [
+          {
+            "event": "selection.changed",
+            "transitions": [
+              {
+                "target": "select_cutting_objects",
+                "guard": "freshPick",
+                "key": "s",
+                "label": {"native": {"en": "Select", "de": "Auswählen"}, "reuse": {"en": "Select", "de": "Auswählen"}},
+                "effects": [
+                  {
+                    "mutation": "action",
+                    "action": "command.addSelection",
+                    "params": {
+                      "field": {"kind": "const", "value": "cutters"},
+                      "targets": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "targets"}]}
+                    }
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "lastPick"}]},
+                    "value": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "targets"}]}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "confirm",
+            "transitions": [
+              {
+                "target": "committed",
+                "guard": "hasSecond",
+                "key": "f",
+                "label": {"native": {"en": "Split", "de": "Teilen"}, "reuse": {"en": "Split", "de": "Teilen"}}
+              }
+            ]
+          },
+          {
+            "event": "contextmenu",
+            "transitions": [
+              {
+                "target": "committed",
+                "guard": "hasSecond",
+                "key": "RightClick",
+                "label": {"native": {"en": "Split", "de": "Teilen"}, "reuse": {"en": "Split", "de": "Teilen"}}
+              }
+            ]
+          },
+          {
+            "event": "undo.pick",
+            "transitions": [
+              {
+                "target": "select_objects_to_split",
+                "key": "u",
+                "label": {
+                  "native": {"en": "Back to the first group", "de": "Zurück zur ersten Gruppe"},
+                  "reuse": {"en": "Back to the first group", "de": "Zurück zur ersten Gruppe"}
+                },
+                "effects": [
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "cutters"}]}},
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "lastPick"}]},
+                    "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "splitObjects"}]}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "cancel",
+            "transitions": [
+              {"target": "idle", "key": "x", "label": {"native": {"en": "Cancel", "de": "Abbrechen"}, "reuse": {"en": "Cancel", "de": "Abbrechen"}}}
+            ]
+          }
+        ]
+      },
+      {"name": "committed", "final": true}
+    ]
+  },
+  "display": {
+    "states": [
+      {
+        "state": "select_objects_to_split",
+        "items": [
+          {
+            "kind": "label",
+            "id": "select_objects_to_split-prompt",
+            "role": "prompt",
+            "text": {
+              "native": {
+                "en": "Select the objects to split, then press Enter",
+                "de": "Zu teilende Objekte wählen, dann Enter drücken"
+              },
+              "reuse": {
+                "en": "Select the objects to split, then press Enter",
+                "de": "Zu teilende Objekte wählen, dann Enter drücken"
+              }
+            },
+            "position": {"kind": "const", "value": [0, 0.25, 1.55]}
+          },
+          {
+            "kind": "preview",
+            "id": "select_objects_to_split-preview",
+            "role": "preview",
+            "previewKind": "split-objects",
+            "params": {
+              "cursor": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+              "points": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "points"}]},
+              "targets": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "splitObjects"}]}
+            }
+          },
+          {
+            "kind": "label",
+            "id": "nothing-selected",
+            "role": "info",
+            "text": {
+              "native": {"en": "Select at least one object to split", "de": "Mindestens ein zu teilendes Objekt auswählen"},
+              "reuse": {"en": "Select at least one object to split", "de": "Mindestens ein zu teilendes Objekt auswählen"}
+            },
+            "position": {
+              "kind": "if",
+              "condition": {
+                "kind": "binop",
+                "operation": "==",
+                "left": {"kind": "definition", "name": "splitObjectCount"},
+                "right": {"kind": "const", "value": 0}
+              },
+              "then": {"kind": "const", "value": [0, 0.25, 1.3]},
+              "else": {"kind": "const", "value": null}
+            },
+            "tone": {"kind": "const", "value": "warning"}
+          },
+          {
+            "kind": "readout",
+            "id": "readout",
+            "rows": [
+              {
+                "id": "first",
+                "label": {"native": {"en": "Objects to split", "de": "Zu teilende Objekte"}, "reuse": {"en": "Objects to split", "de": "Zu teilende Objekte"}},
+                "value": {"kind": "definition", "name": "splitObjectCount"},
+                "quantity": "count",
+                "tone": {
+                  "kind": "if",
+                  "condition": {
+                    "kind": "binop",
+                    "operation": ">=",
+                    "left": {"kind": "definition", "name": "splitObjectCount"},
+                    "right": {"kind": "const", "value": 1}
+                  },
+                  "then": {"kind": "const", "value": "good"},
+                  "else": {"kind": "const", "value": "warning"}
+                }
+              },
+              {
+                "id": "second",
+                "label": {"native": {"en": "Cutting objects", "de": "Schneidobjekte"}, "reuse": {"en": "Cutting objects", "de": "Schneidobjekte"}},
+                "value": {"kind": "definition", "name": "cutterCount"},
+                "quantity": "count",
+                "tone": {"kind": "definition", "name": "cutterTone"}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "state": "select_cutting_objects",
+        "items": [
+          {
+            "kind": "label",
+            "id": "select_cutting_objects-prompt",
+            "role": "prompt",
+            "text": {
+              "native": {
+                "en": "Select the cutting planes or curves, then press Enter",
+                "de": "Schnittebenen oder Schnittkurven wählen, dann Enter drücken"
+              },
+              "reuse": {
+                "en": "Select the cutting planes or curves, then press Enter",
+                "de": "Schnittebenen oder Schnittkurven wählen, dann Enter drücken"
+              }
+            },
+            "position": {"kind": "const", "value": [0, 0.25, 1.55]}
+          },
+          {
+            "kind": "preview",
+            "id": "select_cutting_objects-first",
+            "role": "preview",
+            "previewKind": "split-objects",
+            "params": {
+              "cursor": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+              "points": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "points"}]},
+              "targets": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "splitObjects"}]}
+            }
+          },
+          {
+            "kind": "preview",
+            "id": "select_cutting_objects-preview",
+            "role": "preview",
+            "previewKind": "cutters",
+            "params": {
+              "cursor": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+              "points": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "points"}]},
+              "targets": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cutters"}]}
+            }
+          },
+          {
+            "kind": "label",
+            "id": "nothing-selected",
+            "role": "info",
+            "text": {
+              "native": {"en": "Select at least one cutting object", "de": "Mindestens ein Schneidobjekt auswählen"},
+              "reuse": {"en": "Select at least one cutting object", "de": "Mindestens ein Schneidobjekt auswählen"}
+            },
+            "position": {
+              "kind": "if",
+              "condition": {"kind": "binop", "operation": "==", "left": {"kind": "definition", "name": "cutterCount"}, "right": {"kind": "const", "value": 0}},
+              "then": {"kind": "const", "value": [0, 0.25, 1.3]},
+              "else": {"kind": "const", "value": null}
+            },
+            "tone": {"kind": "const", "value": "warning"}
+          },
+          {
+            "kind": "label",
+            "id": "same-groups",
+            "role": "info",
+            "text": {
+              "native": {"en": "Both groups hold the same objects; select different ones", "de": "Beide Gruppen enthalten dieselben Objekte; andere auswählen"},
+              "reuse": {"en": "Both groups hold the same objects; select different ones", "de": "Beide Gruppen enthalten dieselben Objekte; andere auswählen"}
+            },
+            "position": {
+              "kind": "if",
+              "condition": {
+                "kind": "all",
+                "args": [
+                  {"kind": "binop", "operation": ">=", "left": {"kind": "definition", "name": "cutterCount"}, "right": {"kind": "const", "value": 1}},
+                  {
+                    "kind": "binop",
+                    "operation": "==",
+                    "left": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "splitObjects"}]},
+                    "right": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cutters"}]}
+                  }
+                ]
+              },
+              "then": {"kind": "const", "value": [0, 0.25, 1.3]},
+              "else": {"kind": "const", "value": null}
+            },
+            "tone": {"kind": "const", "value": "error"}
+          },
+          {
+            "kind": "label",
+            "id": "roles",
+            "role": "info",
+            "text": {
+              "native": {
+                "en": "{a} object(s) are divided by {b} cutter(s); all pieces are kept",
+                "de": "{a} Objekt(e) werden von {b} Schneidobjekt(en) geteilt; alle Teile bleiben"
+              },
+              "reuse": {
+                "en": "{a} object(s) are divided by {b} cutter(s); all pieces are kept",
+                "de": "{a} Objekt(e) werden von {b} Schneidobjekt(en) geteilt; alle Teile bleiben"
+              }
+            },
+            "position": {
+              "kind": "if",
+              "condition": {"kind": "definition", "name": "cuttersReady"},
+              "then": {"kind": "const", "value": [0, 0.25, 1.1]},
+              "else": {"kind": "const", "value": null}
+            },
+            "values": {
+              "a": {"value": {"kind": "definition", "name": "splitObjectCount"}, "quantity": "count"},
+              "b": {"value": {"kind": "definition", "name": "cutterCount"}, "quantity": "count"}
+            },
+            "tone": {"kind": "const", "value": "good"}
+          },
+          {
+            "kind": "readout",
+            "id": "readout",
+            "rows": [
+              {
+                "id": "first",
+                "label": {"native": {"en": "Objects to split", "de": "Zu teilende Objekte"}, "reuse": {"en": "Objects to split", "de": "Zu teilende Objekte"}},
+                "value": {"kind": "definition", "name": "splitObjectCount"},
+                "quantity": "count",
+                "tone": {"kind": "const", "value": "good"}
+              },
+              {
+                "id": "second",
+                "label": {"native": {"en": "Cutting objects", "de": "Schneidobjekte"}, "reuse": {"en": "Cutting objects", "de": "Schneidobjekte"}},
+                "value": {"kind": "definition", "name": "cutterCount"},
+                "quantity": "count",
+                "tone": {"kind": "definition", "name": "cutterTone"}
+              }
+            ]
+          },
+          {"kind": "result", "id": "result", "role": "result"},
+          {
+            "kind": "readout",
+            "id": "result-readout",
+            "rows": [
+              {
+                "id": "volume",
+                "label": {"native": {"en": "Volume", "de": "Volumen"}, "reuse": {"en": "Volume", "de": "Volumen"}},
+                "value": {"kind": "path", "root": "result", "segments": [{"kind": "field", "name": "volume"}]},
+                "quantity": "volume"
+              },
+              {
+                "id": "length",
+                "label": {"native": {"en": "Length", "de": "Länge"}, "reuse": {"en": "Length", "de": "Länge"}},
+                "value": {"kind": "path", "root": "result", "segments": [{"kind": "field", "name": "length"}]},
+                "quantity": "length"
+              },
+              {
+                "id": "parts",
+                "label": {"native": {"en": "Parts", "de": "Teile"}, "reuse": {"en": "Parts", "de": "Teile"}},
+                "value": {"kind": "path", "root": "result", "segments": [{"kind": "field", "name": "parts"}]},
+                "quantity": "count"
+              },
+              {
+                "id": "reason",
+                "label": {"native": {"en": "Not possible", "de": "Nicht möglich"}, "reuse": {"en": "Not possible", "de": "Nicht möglich"}},
+                "value": {
+                  "kind": "if",
+                  "condition": {
+                    "kind": "all",
+                    "args": [
+                      {
+                        "kind": "binop",
+                        "operation": "==",
+                        "left": {"kind": "path", "root": "result", "segments": [{"kind": "field", "name": "status"}]},
+                        "right": {"kind": "const", "value": "refused"}
+                      },
+                      {"kind": "definition", "name": "cuttersReady"}
+                    ]
+                  },
+                  "then": {"kind": "path", "root": "result", "segments": [{"kind": "field", "name": "reason"}]},
+                  "else": {"kind": "const", "value": null}
+                },
+                "quantity": "plain",
+                "tone": {"kind": "const", "value": "error"}
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "interaction": {
+    "spatialGroundPick": false,
+    "pickDisabledStates": ["idle", "committed"],
+    "groundPointerMoveStates": [],
+    "heightDragStates": [],
+    "verticalRodStates": [],
+    "heightConfirmState": null
+  },
+  "commit": {
+    "fromStates": ["committed"],
+    "operation": {
+      "kind": "action",
+      "action": "edit.split",
+      "params": {
+        "targets": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "splitObjects"}]},
+        "cutters": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cutters"}]}
+      }
+    }
+  }
+}
