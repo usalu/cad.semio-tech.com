@@ -1,0 +1,34 @@
+{
+ "schema": "semio.web.packed-files/v1",
+ "files": [
+  {
+   "path": "r/b62e9e71c9b6/🔌️plugin-modules/📐️cad/semio_hub_cad_component.core.wasm",
+   "bytes": 338670262,
+   "sha256": "d71d3de8b0ecb386bcc809ecf73253c7bc5f00af4b0c2e467acdd82c9fef8245",
+   "encoding": "gzip",
+   "encodedBytes": 51622564,
+   "parts": [
+    {
+     "path": "r/b62e9e71c9b6/🔌️plugin-modules/📐️cad/semio_hub_cad_component.core.wasm.gz.000",
+     "bytes": 16777216,
+     "sha256": "7ed83f03cb4839ee3c49577249c53cb4a4c813c51ca30164c7794cc101b14488"
+    },
+    {
+     "path": "r/b62e9e71c9b6/🔌️plugin-modules/📐️cad/semio_hub_cad_component.core.wasm.gz.001",
+     "bytes": 16777216,
+     "sha256": "d85db037c53d0d1a2b851b7ebd82b06a206195e9c17fb0cefbd1b8f3e5beafef"
+    },
+    {
+     "path": "r/b62e9e71c9b6/🔌️plugin-modules/📐️cad/semio_hub_cad_component.core.wasm.gz.002",
+     "bytes": 16777216,
+     "sha256": "3703747d6c2c05bf60d14b3e7496fd4448c860ed81972c8ff22bf70820028f14"
+    },
+    {
+     "path": "r/b62e9e71c9b6/🔌️plugin-modules/📐️cad/semio_hub_cad_component.core.wasm.gz.003",
+     "bytes": 1290916,
+     "sha256": "0762a3dc91a8a3a2321bc889e4d7e376088bd0d736a757c0b3dd39cd0d33c20e"
+    }
+   ]
+  }
+ ]
+}
