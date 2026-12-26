@@ -510,7 +510,7 @@ function createPackedCoreLoaderV1(policy) {
       reportedAt = Date.now();
       channel?.postMessage({ kind: "load", file: entry.path, stage, loadedBytes, totalBytes: entry.encodedBytes, unpackedBytes, sizeBytes: entry.bytes, code, part });
     }, readPart = async (part) => {
-      const url = new URL(part.path.split("/").map(encodeURIComponent).join("/"), base);
+      const url = new URL("/" + part.path.split("/").map(encodeURIComponent).join("/"), base);
       url.searchParams.set("h", part.sha256.slice(0, 32));
       const hit = await cache?.match(url.href);
       if (hit) {
@@ -624,7 +624,7 @@ function createPackedCoreLoaderV1(policy) {
       const controller = new AbortController;
       running.add(controller);
       try {
-        const run = () => compileEntry(listed.url, entry, controller, compile), module = typeof navigator < "u" && navigator.locks ? await navigator.locks.request(policy.cachePrefix + entry.sha256, run) : await run();
+        const run = () => compileEntry(listed.url, entry, controller, compile), unguarded = (refusal) => refusal.name === "SecurityError" ? run() : Promise.reject(refusal), module = typeof navigator < "u" && navigator.locks ? await navigator.locks.request(policy.cachePrefix + entry.sha256, run).catch(unguarded) : await run();
         await prune(listed.files).catch(() => {
           return;
         });
@@ -638,7 +638,7 @@ function createPackedCoreLoaderV1(policy) {
     }
   };
 }
-const packedCores = createPackedCoreLoaderV1({"manifestFile":"🧾️packed.json","manifestSchema":"semio.web.packed-files/v1","channel":"semio.packed-load.v1","cachePrefix":"semio-packed/","partBytes":8388608,"minimumPackedBytes":1048576,"hostFileBytes":100000000,"hostSiteBytes":1000000000});
+const packedCores = createPackedCoreLoaderV1({"manifestFile":"r/3c5f0a81d422/🧾️packed.json","manifestSchema":"semio.web.packed-files/v1","channel":"semio.packed-load.v1","cachePrefix":"semio-packed/","partBytes":8388608,"minimumPackedBytes":1048576,"hostFileBytes":100000000,"hostSiteBytes":1000000000});
 const coreModules = new ShardCoreModules(async (url) => {
   const memoryBytes = coreMemoryGrants.get(url);
   const compile = memoryBytes === undefined ? (bytes) => WebAssembly.compileStreaming(bytes) : async (bytes) => WebAssembly.compile(setWasmMemoryMaximum(new Uint8Array(await bytes.arrayBuffer()), memoryBytes));

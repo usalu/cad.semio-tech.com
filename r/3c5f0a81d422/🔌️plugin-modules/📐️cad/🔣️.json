@@ -1508,23 +1508,23 @@
             "kind": "shell",
             "label": {
               "native": {
-                "de": "Auswahl exportieren",
-                "en": "Export Selected"
+                "de": "Auswahl exportieren (Teildatei)",
+                "en": "Export Selection (partial file)"
               },
               "reuse": {
-                "de": "Auswahl exportieren",
-                "en": "Export Selected"
+                "de": "Auswahl exportieren (Teildatei)",
+                "en": "Export Selection (partial file)"
               }
             },
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Exportiert nur die ausgewählten Objekte als herunterladbare CAD-Datei.",
-                  "en": "Exports only the selected objects to a downloadable CAD file."
+                  "de": "Exportiert nur die ausgewählten Objekte mit den verwendeten Ebenen, Gruppen und Anmerkungen als Teil-JSON-Datei. Sie ist keine Kopie des Dokuments.",
+                  "en": "Exports only the selected objects, with the layers, groups and annotations they use, as a partial JSON file. It is not a copy of the document."
                 },
                 "reuse": {
-                  "de": "Exportiert nur die ausgewählten Objekte als herunterladbare CAD-Datei.",
-                  "en": "Exports only the selected objects to a downloadable CAD file."
+                  "de": "Exportiert nur die ausgewählten Objekte mit den verwendeten Ebenen, Gruppen und Anmerkungen als Teil-JSON-Datei. Sie ist keine Kopie des Dokuments.",
+                  "en": "Exports only the selected objects, with the layers, groups and annotations they use, as a partial JSON file. It is not a copy of the document."
                 }
               },
               "effects": {
@@ -1573,12 +1573,12 @@
                     {
                       "label": {
                         "native": {
-                          "de": "STEP (exakte Körper)",
-                          "en": "STEP (exact solids)"
+                          "de": "STEP (exakte Körper, Namen, Farben, Ebenen)",
+                          "en": "STEP (exact solids, names, colours, layers)"
                         },
                         "reuse": {
-                          "de": "STEP (exakte Körper)",
-                          "en": "STEP (exact solids)"
+                          "de": "STEP (exakte Körper, Namen, Farben, Ebenen)",
+                          "en": "STEP (exact solids, names, colours, layers)"
                         }
                       },
                       "value": "step"
@@ -1586,12 +1586,12 @@
                     {
                       "label": {
                         "native": {
-                          "de": "IFC (Dreiecke, Toleranz 0,1)",
-                          "en": "IFC (triangles, tolerance 0.1)"
+                          "de": "IFC (Dreiecke, Toleranz 0,1; Namen, Farben, Ebenen)",
+                          "en": "IFC (triangles, tolerance 0.1; names, colours, layers)"
                         },
                         "reuse": {
-                          "de": "IFC (Dreiecke, Toleranz 0,1)",
-                          "en": "IFC (triangles, tolerance 0.1)"
+                          "de": "IFC (Dreiecke, Toleranz 0,1; Namen, Farben, Ebenen)",
+                          "en": "IFC (triangles, tolerance 0.1; names, colours, layers)"
                         }
                       },
                       "value": "ifc"
@@ -1599,12 +1599,12 @@
                     {
                       "label": {
                         "native": {
-                          "de": "glTF (Dreiecke, Toleranz 0,1)",
-                          "en": "glTF (triangles, tolerance 0.1)"
+                          "de": "glTF (Dreiecke, Toleranz 0,1; Namen, Farben, Materialien)",
+                          "en": "glTF (triangles, tolerance 0.1; names, colours, materials)"
                         },
                         "reuse": {
-                          "de": "glTF (Dreiecke, Toleranz 0,1)",
-                          "en": "glTF (triangles, tolerance 0.1)"
+                          "de": "glTF (Dreiecke, Toleranz 0,1; Namen, Farben, Materialien)",
+                          "en": "glTF (triangles, tolerance 0.1; names, colours, materials)"
                         }
                       },
                       "value": "gltf"
@@ -1612,12 +1612,12 @@
                     {
                       "label": {
                         "native": {
-                          "de": "GLB (Dreiecke, Toleranz 0,1)",
-                          "en": "GLB (triangles, tolerance 0.1)"
+                          "de": "GLB (Dreiecke, Toleranz 0,1; Namen, Farben, Materialien)",
+                          "en": "GLB (triangles, tolerance 0.1; names, colours, materials)"
                         },
                         "reuse": {
-                          "de": "GLB (Dreiecke, Toleranz 0,1)",
-                          "en": "GLB (triangles, tolerance 0.1)"
+                          "de": "GLB (Dreiecke, Toleranz 0,1; Namen, Farben, Materialien)",
+                          "en": "GLB (triangles, tolerance 0.1; names, colours, materials)"
                         }
                       },
                       "value": "glb"
@@ -1625,12 +1625,12 @@
                     {
                       "label": {
                         "native": {
-                          "de": "OBJ (Dreiecke, Toleranz 0,1)",
-                          "en": "OBJ (triangles, tolerance 0.1)"
+                          "de": "OBJ (Dreiecke, Toleranz 0,1; Namen)",
+                          "en": "OBJ (triangles, tolerance 0.1; names)"
                         },
                         "reuse": {
-                          "de": "OBJ (Dreiecke, Toleranz 0,1)",
-                          "en": "OBJ (triangles, tolerance 0.1)"
+                          "de": "OBJ (Dreiecke, Toleranz 0,1; Namen)",
+                          "en": "OBJ (triangles, tolerance 0.1; names)"
                         }
                       },
                       "value": "obj"
@@ -1638,12 +1638,12 @@
                     {
                       "label": {
                         "native": {
-                          "de": "STL (Dreiecke, Toleranz 0,1)",
-                          "en": "STL (triangles, tolerance 0.1)"
+                          "de": "STL (Dreiecke, Toleranz 0,1; nur Form)",
+                          "en": "STL (triangles, tolerance 0.1; shape only)"
                         },
                         "reuse": {
-                          "de": "STL (Dreiecke, Toleranz 0,1)",
-                          "en": "STL (triangles, tolerance 0.1)"
+                          "de": "STL (Dreiecke, Toleranz 0,1; nur Form)",
+                          "en": "STL (triangles, tolerance 0.1; shape only)"
                         }
                       },
                       "value": "stl"
@@ -1651,12 +1651,12 @@
                     {
                       "label": {
                         "native": {
-                          "de": "PLY (Dreiecke, Toleranz 0,1)",
-                          "en": "PLY (triangles, tolerance 0.1)"
+                          "de": "PLY (Dreiecke, Toleranz 0,1; Farben)",
+                          "en": "PLY (triangles, tolerance 0.1; colours)"
                         },
                         "reuse": {
-                          "de": "PLY (Dreiecke, Toleranz 0,1)",
-                          "en": "PLY (triangles, tolerance 0.1)"
+                          "de": "PLY (Dreiecke, Toleranz 0,1; Farben)",
+                          "en": "PLY (triangles, tolerance 0.1; colours)"
                         }
                       },
                       "value": "ply"
@@ -1664,12 +1664,12 @@
                     {
                       "label": {
                         "native": {
-                          "de": "DWG (Dreiecke, Toleranz 0,1)",
-                          "en": "DWG (triangles, tolerance 0.1)"
+                          "de": "DWG (Dreiecke, Toleranz 0,1; Ebenen)",
+                          "en": "DWG (triangles, tolerance 0.1; layers)"
                         },
                         "reuse": {
-                          "de": "DWG (Dreiecke, Toleranz 0,1)",
-                          "en": "DWG (triangles, tolerance 0.1)"
+                          "de": "DWG (Dreiecke, Toleranz 0,1; Ebenen)",
+                          "en": "DWG (triangles, tolerance 0.1; layers)"
                         }
                       },
                       "value": "dwg"
@@ -1677,12 +1677,12 @@
                     {
                       "label": {
                         "native": {
-                          "de": "DXF (Dreiecke, Toleranz 0,1)",
-                          "en": "DXF (triangles, tolerance 0.1)"
+                          "de": "DXF (Dreiecke, Toleranz 0,1; Ebenen)",
+                          "en": "DXF (triangles, tolerance 0.1; layers)"
                         },
                         "reuse": {
-                          "de": "DXF (Dreiecke, Toleranz 0,1)",
-                          "en": "DXF (triangles, tolerance 0.1)"
+                          "de": "DXF (Dreiecke, Toleranz 0,1; Ebenen)",
+                          "en": "DXF (triangles, tolerance 0.1; layers)"
                         }
                       },
                       "value": "dxf"
@@ -1690,12 +1690,12 @@
                     {
                       "label": {
                         "native": {
-                          "de": "JSON (Modellraum)",
-                          "en": "JSON (model space)"
+                          "de": "JSON (vollständige Kopie des Dokuments)",
+                          "en": "JSON (full copy of the document)"
                         },
                         "reuse": {
-                          "de": "JSON (Modellraum)",
-                          "en": "JSON (model space)"
+                          "de": "JSON (vollständige Kopie des Dokuments)",
+                          "en": "JSON (full copy of the document)"
                         }
                       },
                       "value": "json"
@@ -1747,12 +1747,12 @@
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Exportiert das aktuelle Modell als herunterladbare CAD-Datei im gewählten Format.",
-                  "en": "Exports the current model to a downloadable CAD file in the chosen format."
+                  "de": "Exportiert als herunterladbare Datei im gewählten Format. JSON ist eine vollständige Kopie des Dokuments ohne Rückgängig-Verlauf und Fensteransichten. Jedes andere Format enthält die sichtbaren Objekte des aktuellen Bereichs und keine Objekttypen, Attribute, Sperren, Gruppen, Konstruktionsebenen, Anmerkungen, Referenzbilder oder Zeichnungen; sein Name sagt, was es sonst von einem Objekt behält. Ein Hinweis zählt, was eine Datei auslässt.",
+                  "en": "Exports to a downloadable file in the chosen format. JSON is a full copy of the document, without the undo history and the window views. Every other format holds the shown objects of the current pane and no object types, attributes, locks, groups, construction planes, annotations, reference images or drawings; its name says what else it keeps of an object. A notice counts what a file leaves out."
                 },
                 "reuse": {
-                  "de": "Exportiert das aktuelle Modell als herunterladbare CAD-Datei im gewählten Format.",
-                  "en": "Exports the current model to a downloadable CAD file in the chosen format."
+                  "de": "Exportiert als herunterladbare Datei im gewählten Format. JSON ist eine vollständige Kopie des Dokuments ohne Rückgängig-Verlauf und Fensteransichten. Jedes andere Format enthält die sichtbaren Objekte des aktuellen Bereichs und keine Objekttypen, Attribute, Sperren, Gruppen, Konstruktionsebenen, Anmerkungen, Referenzbilder oder Zeichnungen; sein Name sagt, was es sonst von einem Objekt behält. Ein Hinweis zählt, was eine Datei auslässt.",
+                  "en": "Exports to a downloadable file in the chosen format. JSON is a full copy of the document, without the undo history and the window views. Every other format holds the shown objects of the current pane and no object types, attributes, locks, groups, construction planes, annotations, reference images or drawings; its name says what else it keeps of an object. A notice counts what a file leaves out."
                 }
               },
               "effects": {
@@ -7408,195 +7408,7 @@
             }
           },
           {
-            "args": [
-              {
-                "id": "fileDrop",
-                "label": {
-                  "native": {
-                    "de": "Typ der abgelegten Datei",
-                    "en": "Dropped file type"
-                  },
-                  "reuse": {
-                    "de": "Typ der abgelegten Datei",
-                    "en": "Dropped file type"
-                  }
-                },
-                "presentation": {
-                  "kind": "hidden"
-                },
-                "required": false,
-                "schema": {
-                  "kind": "string",
-                  "options": [
-                    {
-                      "label": {
-                        "native": {
-                          "de": ".dwg",
-                          "en": ".dwg"
-                        },
-                        "reuse": {
-                          "de": ".dwg",
-                          "en": ".dwg"
-                        }
-                      },
-                      "value": ".dwg"
-                    },
-                    {
-                      "label": {
-                        "native": {
-                          "de": ".dxf",
-                          "en": ".dxf"
-                        },
-                        "reuse": {
-                          "de": ".dxf",
-                          "en": ".dxf"
-                        }
-                      },
-                      "value": ".dxf"
-                    },
-                    {
-                      "label": {
-                        "native": {
-                          "de": ".glb",
-                          "en": ".glb"
-                        },
-                        "reuse": {
-                          "de": ".glb",
-                          "en": ".glb"
-                        }
-                      },
-                      "value": ".glb"
-                    },
-                    {
-                      "label": {
-                        "native": {
-                          "de": ".gltf",
-                          "en": ".gltf"
-                        },
-                        "reuse": {
-                          "de": ".gltf",
-                          "en": ".gltf"
-                        }
-                      },
-                      "value": ".gltf"
-                    },
-                    {
-                      "label": {
-                        "native": {
-                          "de": ".ifc",
-                          "en": ".ifc"
-                        },
-                        "reuse": {
-                          "de": ".ifc",
-                          "en": ".ifc"
-                        }
-                      },
-                      "value": ".ifc"
-                    },
-                    {
-                      "label": {
-                        "native": {
-                          "de": ".json",
-                          "en": ".json"
-                        },
-                        "reuse": {
-                          "de": ".json",
-                          "en": ".json"
-                        }
-                      },
-                      "value": ".json"
-                    },
-                    {
-                      "label": {
-                        "native": {
-                          "de": ".obj",
-                          "en": ".obj"
-                        },
-                        "reuse": {
-                          "de": ".obj",
-                          "en": ".obj"
-                        }
-                      },
-                      "value": ".obj"
-                    },
-                    {
-                      "label": {
-                        "native": {
-                          "de": ".ply",
-                          "en": ".ply"
-                        },
-                        "reuse": {
-                          "de": ".ply",
-                          "en": ".ply"
-                        }
-                      },
-                      "value": ".ply"
-                    },
-                    {
-                      "label": {
-                        "native": {
-                          "de": ".step",
-                          "en": ".step"
-                        },
-                        "reuse": {
-                          "de": ".step",
-                          "en": ".step"
-                        }
-                      },
-                      "value": ".step"
-                    },
-                    {
-                      "label": {
-                        "native": {
-                          "de": ".stl",
-                          "en": ".stl"
-                        },
-                        "reuse": {
-                          "de": ".stl",
-                          "en": ".stl"
-                        }
-                      },
-                      "value": ".stl"
-                    },
-                    {
-                      "label": {
-                        "native": {
-                          "de": ".stp",
-                          "en": ".stp"
-                        },
-                        "reuse": {
-                          "de": ".stp",
-                          "en": ".stp"
-                        }
-                      },
-                      "value": ".stp"
-                    }
-                  ]
-                }
-              },
-              {
-                "id": "fileDropBytes",
-                "label": {
-                  "native": {
-                    "de": "Größengrenze abgelegter Dateien",
-                    "en": "Dropped file byte limit"
-                  },
-                  "reuse": {
-                    "de": "Größengrenze abgelegter Dateien",
-                    "en": "Dropped file byte limit"
-                  }
-                },
-                "presentation": {
-                  "kind": "hidden"
-                },
-                "required": false,
-                "schema": {
-                  "integer": true,
-                  "kind": "number",
-                  "max": 8388608
-                }
-              }
-            ],
+            "args": [],
             "category": "transfer",
             "iconId": "sparkles",
             "id": "importCadFile",
@@ -7616,12 +7428,12 @@
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Ersetzt die gesamte CAD-Szene durch eine räumliche Szenendatei oder fügt die Objekte einer STEP-, IFC-, glTF-, GLB-, OBJ-, STL-, PLY-, DXF- oder DWG-Datei in das Modell des angesprochenen Bereichs ein und behält Namen, Ebenen und Farben der Datei. Längen werden in Metern gelesen. Dreiecksformate kommen als facettierte Körper an.",
-                  "en": "Replaces the whole CAD scene with a spatial scene file, or inserts the objects of a STEP, IFC, glTF, GLB, OBJ, STL, PLY, DXF or DWG file into the addressed pane's model, keeping names, layers and colours the file has. Lengths are read in metres. Triangle formats arrive as faceted solids."
+                  "de": "Ersetzt die gesamte CAD-Szene durch eine CAD-Szenendatei, fügt alles aus einem JSON-Export (Objekte in die genannten Bereiche, mit Ebenen, Gruppen, Konstruktionsebenen, Anmerkungen, Referenzen und Zeichnungen) in einem Schritt ein oder fügt die Objekte einer STEP-, IFC-, glTF-, GLB-, OBJ-, STL-, PLY-, DXF- oder DWG-Datei in das Modell des angesprochenen Bereichs ein und behält Namen, Ebenen und Farben der Datei. Der Befehl fasst eine Datei von höchstens etwa 36 KB; größere Dateien werden ausgewählt oder abgelegt. Längen werden in Metern gelesen. Dreiecksformate kommen als facettierte Körper an.",
+                  "en": "Replaces the whole CAD scene with a CAD scene file, inserts everything a JSON export holds (objects into the panes it names, with layers, groups, construction planes, annotations, references and drawings) as one step, or inserts the objects of a STEP, IFC, glTF, GLB, OBJ, STL, PLY, DXF or DWG file into the addressed pane's model, keeping names, layers and colours the file has. The command carries a file of about 36 KB at most; larger files are picked or dropped. Lengths are read in metres. Triangle formats arrive as faceted solids."
                 },
                 "reuse": {
-                  "de": "Ersetzt die gesamte CAD-Szene durch eine räumliche Szenendatei oder fügt die Objekte einer STEP-, IFC-, glTF-, GLB-, OBJ-, STL-, PLY-, DXF- oder DWG-Datei in das Modell des angesprochenen Bereichs ein und behält Namen, Ebenen und Farben der Datei. Längen werden in Metern gelesen. Dreiecksformate kommen als facettierte Körper an.",
-                  "en": "Replaces the whole CAD scene with a spatial scene file, or inserts the objects of a STEP, IFC, glTF, GLB, OBJ, STL, PLY, DXF or DWG file into the addressed pane's model, keeping names, layers and colours the file has. Lengths are read in metres. Triangle formats arrive as faceted solids."
+                  "de": "Ersetzt die gesamte CAD-Szene durch eine CAD-Szenendatei, fügt alles aus einem JSON-Export (Objekte in die genannten Bereiche, mit Ebenen, Gruppen, Konstruktionsebenen, Anmerkungen, Referenzen und Zeichnungen) in einem Schritt ein oder fügt die Objekte einer STEP-, IFC-, glTF-, GLB-, OBJ-, STL-, PLY-, DXF- oder DWG-Datei in das Modell des angesprochenen Bereichs ein und behält Namen, Ebenen und Farben der Datei. Der Befehl fasst eine Datei von höchstens etwa 36 KB; größere Dateien werden ausgewählt oder abgelegt. Längen werden in Metern gelesen. Dreiecksformate kommen als facettierte Körper an.",
+                  "en": "Replaces the whole CAD scene with a CAD scene file, inserts everything a JSON export holds (objects into the panes it names, with layers, groups, construction planes, annotations, references and drawings) as one step, or inserts the objects of a STEP, IFC, glTF, GLB, OBJ, STL, PLY, DXF or DWG file into the addressed pane's model, keeping names, layers and colours the file has. The command carries a file of about 36 KB at most; larger files are picked or dropped. Lengths are read in metres. Triangle formats arrive as faceted solids."
                 }
               },
               "effects": {
@@ -9654,12 +9466,12 @@
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Schreibt das aktuelle Modell in das Playground-Dokument zurück, aus dem es geöffnet wurde.",
-                  "en": "Writes the current model back into the playground document it was opened from."
+                  "de": "Lädt die sichtbaren Objekte aller Bereiche als STEP herunter, mit Namen, Farben und Ebenen und ohne Objekttypen, Attribute, Sperren, Gruppen, Konstruktionsebenen, Anmerkungen, Referenzbilder oder Zeichnungen. Ohne Körper lädt es eine vollständige JSON-Kopie des Dokuments herunter. Ein Hinweis zählt, was die Datei auslässt.",
+                  "en": "Downloads the shown objects of every pane as STEP, with names, colours and layers, and without object types, attributes, locks, groups, construction planes, annotations, reference images or drawings. Without any solid it downloads a full JSON copy of the document. A notice counts what the file leaves out."
                 },
                 "reuse": {
-                  "de": "Schreibt das aktuelle Modell in das Playground-Dokument zurück, aus dem es geöffnet wurde.",
-                  "en": "Writes the current model back into the playground document it was opened from."
+                  "de": "Lädt die sichtbaren Objekte aller Bereiche als STEP herunter, mit Namen, Farben und Ebenen und ohne Objekttypen, Attribute, Sperren, Gruppen, Konstruktionsebenen, Anmerkungen, Referenzbilder oder Zeichnungen. Ohne Körper lädt es eine vollständige JSON-Kopie des Dokuments herunter. Ein Hinweis zählt, was die Datei auslässt.",
+                  "en": "Downloads the shown objects of every pane as STEP, with names, colours and layers, and without object types, attributes, locks, groups, construction planes, annotations, reference images or drawings. Without any solid it downloads a full JSON copy of the document. A notice counts what the file leaves out."
                 }
               },
               "effects": {
@@ -9687,7 +9499,215 @@
             }
           },
           {
-            "args": [],
+            "args": [
+              {
+                "id": "fileDrop",
+                "label": {
+                  "native": {
+                    "de": "Typ der abgelegten Datei",
+                    "en": "Dropped file type"
+                  },
+                  "reuse": {
+                    "de": "Typ der abgelegten Datei",
+                    "en": "Dropped file type"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".dwg",
+                          "en": ".dwg"
+                        },
+                        "reuse": {
+                          "de": ".dwg",
+                          "en": ".dwg"
+                        }
+                      },
+                      "value": ".dwg"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".dxf",
+                          "en": ".dxf"
+                        },
+                        "reuse": {
+                          "de": ".dxf",
+                          "en": ".dxf"
+                        }
+                      },
+                      "value": ".dxf"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".glb",
+                          "en": ".glb"
+                        },
+                        "reuse": {
+                          "de": ".glb",
+                          "en": ".glb"
+                        }
+                      },
+                      "value": ".glb"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".gltf",
+                          "en": ".gltf"
+                        },
+                        "reuse": {
+                          "de": ".gltf",
+                          "en": ".gltf"
+                        }
+                      },
+                      "value": ".gltf"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".ifc",
+                          "en": ".ifc"
+                        },
+                        "reuse": {
+                          "de": ".ifc",
+                          "en": ".ifc"
+                        }
+                      },
+                      "value": ".ifc"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".json",
+                          "en": ".json"
+                        },
+                        "reuse": {
+                          "de": ".json",
+                          "en": ".json"
+                        }
+                      },
+                      "value": ".json"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".obj",
+                          "en": ".obj"
+                        },
+                        "reuse": {
+                          "de": ".obj",
+                          "en": ".obj"
+                        }
+                      },
+                      "value": ".obj"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".ply",
+                          "en": ".ply"
+                        },
+                        "reuse": {
+                          "de": ".ply",
+                          "en": ".ply"
+                        }
+                      },
+                      "value": ".ply"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".step",
+                          "en": ".step"
+                        },
+                        "reuse": {
+                          "de": ".step",
+                          "en": ".step"
+                        }
+                      },
+                      "value": ".step"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".stl",
+                          "en": ".stl"
+                        },
+                        "reuse": {
+                          "de": ".stl",
+                          "en": ".stl"
+                        }
+                      },
+                      "value": ".stl"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".stp",
+                          "en": ".stp"
+                        },
+                        "reuse": {
+                          "de": ".stp",
+                          "en": ".stp"
+                        }
+                      },
+                      "value": ".stp"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "fileDropBytes",
+                "label": {
+                  "native": {
+                    "de": "Größengrenze abgelegter Dateien",
+                    "en": "Dropped file byte limit"
+                  },
+                  "reuse": {
+                    "de": "Größengrenze abgelegter Dateien",
+                    "en": "Dropped file byte limit"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "integer": true,
+                  "kind": "number",
+                  "max": 8388608
+                }
+              },
+              {
+                "id": "fileDropPick",
+                "label": {
+                  "native": {
+                    "de": "Abgelegte Datei nimmt den Weg der Dateiauswahl",
+                    "en": "Dropped file takes the file chooser's route"
+                  },
+                  "reuse": {
+                    "de": "Abgelegte Datei nimmt den Weg der Dateiauswahl",
+                    "en": "Dropped file takes the file chooser's route"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "boolean"
+                }
+              }
+            ],
             "category": "transfer",
             "iconId": "code",
             "id": "loadRawRequest",
@@ -10441,6 +10461,45 @@
             }
           },
           {
+            "code": "app.selection.nothing-to-select",
+            "label": {
+              "native": {
+                "de": "Es gibt nichts auszuwählen.",
+                "en": "There is nothing to select."
+              },
+              "reuse": {
+                "de": "Es gibt nichts auszuwählen.",
+                "en": "There is nothing to select."
+              }
+            }
+          },
+          {
+            "code": "app.history.nothing-to-undo",
+            "label": {
+              "native": {
+                "de": "Es gibt nichts rückgängig zu machen.",
+                "en": "Nothing to undo."
+              },
+              "reuse": {
+                "de": "Es gibt nichts rückgängig zu machen.",
+                "en": "Nothing to undo."
+              }
+            }
+          },
+          {
+            "code": "app.history.nothing-to-redo",
+            "label": {
+              "native": {
+                "de": "Es gibt nichts wiederherzustellen.",
+                "en": "Nothing to redo."
+              },
+              "reuse": {
+                "de": "Es gibt nichts wiederherzustellen.",
+                "en": "Nothing to redo."
+              }
+            }
+          },
+          {
             "code": "app.command.rejected",
             "label": {
               "native": {
@@ -10450,6 +10509,19 @@
               "reuse": {
                 "de": "Diese Änderung wurde abgelehnt, und nichts wurde geändert.",
                 "en": "This change was refused, and nothing was changed."
+              }
+            }
+          },
+          {
+            "code": "cad.command.too-large",
+            "label": {
+              "native": {
+                "de": "Dieser Befehl nennt mehr, als ein Befehl tragen kann ({bytes} Bytes, höchstens {maximum}). Nichts wurde geändert. Wähle die Objekte aus und führe ihn auf der Auswahl aus, oder nenne weniger.",
+                "en": "This command names more than one command can carry ({bytes} bytes, at most {maximum}). Nothing was changed. Select the objects and run it on the selection, or name fewer."
+              },
+              "reuse": {
+                "de": "Dieser Befehl nennt mehr, als ein Befehl tragen kann ({bytes} Bytes, höchstens {maximum}). Nichts wurde geändert. Wähle die Objekte aus und führe ihn auf der Auswahl aus, oder nenne weniger.",
+                "en": "This command names more than one command can carry ({bytes} bytes, at most {maximum}). Nothing was changed. Select the objects and run it on the selection, or name fewer."
               }
             }
           },
@@ -10580,6 +10652,71 @@
               "reuse": {
                 "de": "Die Datei endete nach {received} von {bytes} Byte. Wähle sie erneut aus.",
                 "en": "The file ended after {received} of {bytes} bytes. Pick it again."
+              }
+            }
+          },
+          {
+            "code": "cad.import.stalled",
+            "label": {
+              "native": {
+                "de": "Der Import kam nicht mehr voran und wurde beendet. Nichts wurde geändert.",
+                "en": "The import stopped making progress and was ended. Nothing was changed."
+              },
+              "reuse": {
+                "de": "Der Import kam nicht mehr voran und wurde beendet. Nichts wurde geändert.",
+                "en": "The import stopped making progress and was ended. Nothing was changed."
+              }
+            }
+          },
+          {
+            "code": "cad.import.unknown-version",
+            "label": {
+              "native": {
+                "de": "Diese JSON-Datei hat die Version {revision} des CAD-Dokumentformats, die dieser Editor nicht liest. Aktualisiere die Anwendung oder exportiere das Dokument erneut mit dieser. Nichts wurde geändert.",
+                "en": "This JSON file is version {revision} of the CAD document format, which this editor does not read. Update the application, or export the document again with this one. Nothing was changed."
+              },
+              "reuse": {
+                "de": "Diese JSON-Datei hat die Version {revision} des CAD-Dokumentformats, die dieser Editor nicht liest. Aktualisiere die Anwendung oder exportiere das Dokument erneut mit dieser. Nichts wurde geändert.",
+                "en": "This JSON file is version {revision} of the CAD document format, which this editor does not read. Update the application, or export the document again with this one. Nothing was changed."
+              }
+            }
+          },
+          {
+            "code": "cad.import.nothing",
+            "label": {
+              "native": {
+                "de": "Diese Datei enthält nichts zum Importieren. Nichts wurde geändert.",
+                "en": "This file holds nothing to import. Nothing was changed."
+              },
+              "reuse": {
+                "de": "Diese Datei enthält nichts zum Importieren. Nichts wurde geändert.",
+                "en": "This file holds nothing to import. Nothing was changed."
+              }
+            }
+          },
+          {
+            "code": "cad.import.too-many-objects",
+            "label": {
+              "native": {
+                "de": "Diese Datei enthält {created} Objekte. Vorerst erzeugt ein Import höchstens {step} und ein Dokument fasst höchstens {document} importierte oder bearbeitete Körper (es hätte dann {total}). Nichts wurde geändert. Teile die Datei auf oder exportiere weniger Objekte.",
+                "en": "This file holds {created} objects. For now one import creates at most {step} and a document holds at most {document} imported or edited solids (it would hold {total}). Nothing was changed. Split the file, or export fewer objects."
+              },
+              "reuse": {
+                "de": "Diese Datei enthält {created} Objekte. Vorerst erzeugt ein Import höchstens {step} und ein Dokument fasst höchstens {document} importierte oder bearbeitete Körper (es hätte dann {total}). Nichts wurde geändert. Teile die Datei auf oder exportiere weniger Objekte.",
+                "en": "This file holds {created} objects. For now one import creates at most {step} and a document holds at most {document} imported or edited solids (it would hold {total}). Nothing was changed. Split the file, or export fewer objects."
+              }
+            }
+          },
+          {
+            "code": "cad.import.document-full",
+            "label": {
+              "native": {
+                "de": "Diese Datei enthält {created} Objekte. Vorerst erzeugt ein Import höchstens {step} und ein Dokument fasst höchstens {document} importierte oder bearbeitete Körper (es hätte dann {total}). Nichts wurde geändert. Teile die Datei auf oder exportiere weniger Objekte. Gelöschte importierte Objekte zählen weiter mit; ein neues Dokument beginnt leer.",
+                "en": "This file holds {created} objects. For now one import creates at most {step} and a document holds at most {document} imported or edited solids (it would hold {total}). Nothing was changed. Split the file, or export fewer objects. Imported objects that were deleted still count; a new document starts empty."
+              },
+              "reuse": {
+                "de": "Diese Datei enthält {created} Objekte. Vorerst erzeugt ein Import höchstens {step} und ein Dokument fasst höchstens {document} importierte oder bearbeitete Körper (es hätte dann {total}). Nichts wurde geändert. Teile die Datei auf oder exportiere weniger Objekte. Gelöschte importierte Objekte zählen weiter mit; ein neues Dokument beginnt leer.",
+                "en": "This file holds {created} objects. For now one import creates at most {step} and a document holds at most {document} imported or edited solids (it would hold {total}). Nothing was changed. Split the file, or export fewer objects. Imported objects that were deleted still count; a new document starts empty."
               }
             }
           },
@@ -10918,6 +11055,58 @@
               "reuse": {
                 "de": "Nichts wurde eingefügt: Dieser Bereich enthält kein Modell.",
                 "en": "Nothing was pasted: this pane holds no model."
+              }
+            }
+          },
+          {
+            "code": "cad.shape.flat-base",
+            "label": {
+              "native": {
+                "de": "die Grundfläche ist leer: klicke abseits beider Linien der ersten Ecke",
+                "en": "the base has no area: click away from both lines of the first corner"
+              },
+              "reuse": {
+                "de": "die Grundfläche ist leer: klicke abseits beider Linien der ersten Ecke",
+                "en": "the base has no area: click away from both lines of the first corner"
+              }
+            }
+          },
+          {
+            "code": "cad.shape.same-point",
+            "label": {
+              "native": {
+                "de": "derselbe Punkt zweimal ergibt nichts: wähle einen anderen Punkt",
+                "en": "the same point twice spans nothing: pick another point"
+              },
+              "reuse": {
+                "de": "derselbe Punkt zweimal ergibt nichts: wähle einen anderen Punkt",
+                "en": "the same point twice spans nothing: pick another point"
+              }
+            }
+          },
+          {
+            "code": "cad.shape.zero-value",
+            "label": {
+              "native": {
+                "de": "der Wert muss größer als null sein",
+                "en": "the value must be more than zero"
+              },
+              "reuse": {
+                "de": "der Wert muss größer als null sein",
+                "en": "the value must be more than zero"
+              }
+            }
+          },
+          {
+            "code": "cad.shape.empty-step",
+            "label": {
+              "native": {
+                "de": "daraus entsteht nichts: wähle einen anderen Punkt oder Wert",
+                "en": "this leaves nothing to build: give another point or value"
+              },
+              "reuse": {
+                "de": "daraus entsteht nichts: wähle einen anderen Punkt oder Wert",
+                "en": "this leaves nothing to build: give another point or value"
               }
             }
           },
