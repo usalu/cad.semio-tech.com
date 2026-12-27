@@ -1,0 +1,16 @@
+{
+  "schema": "spatial.typology",
+  "id": "structure.surfacefem.surfaceelement",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Surface Element", "de": "Flächenelement" },
+    "reuse": { "en": "Surface Element", "de": "Flächenelement" }
+  },
+  "description": {
+    "native": { "en": "Derived structural element represented with surface mesh.", "de": "Abgeleitetes Tragwerkselement, als Flächennetz dargestellt." },
+    "reuse": { "en": "Derived structural element represented with surface mesh.", "de": "Abgeleitetes Tragwerkselement, als Flächennetz dargestellt." }
+  },
+  "actions": [],
+  "interactions": ["structure.surfacefem.constructSurfaceElement"],
+  "primitiveKinds": ["surface"]
+}

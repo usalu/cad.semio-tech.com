@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "structure.structure.constructOneWayReinforcedConcreteSlabFromCurveAndHeight",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Construct One Way Reinforced Concrete Slab From Curve And Height", "de": "Einachsig gespannte Stahlbetonplatte aus Kurve und Höhe konstruieren" },
+    "reuse": { "en": "Construct One Way Reinforced Concrete Slab From Curve And Height", "de": "Einachsig gespannte Stahlbetonplatte aus Kurve und Höhe konstruieren" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

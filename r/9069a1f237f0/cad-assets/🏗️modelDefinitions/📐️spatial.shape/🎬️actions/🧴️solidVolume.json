@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "measure.solidVolume",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Solid Volume", "de": "Volumen des Volumenkörpers" },
+    "reuse": { "en": "Solid Volume", "de": "Volumen des Volumenkörpers" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

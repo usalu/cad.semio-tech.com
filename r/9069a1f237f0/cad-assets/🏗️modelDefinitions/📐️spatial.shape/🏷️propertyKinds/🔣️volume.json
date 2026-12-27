@@ -1,0 +1,28 @@
+{
+  "schema": "spatial.property",
+  "id": "spatial.shape.volume",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Volume", "de": "Volumen" },
+    "reuse": { "en": "Volume", "de": "Volumen" }
+  },
+  "description": {
+    "native": { "en": "Derived volume for solid objects.", "de": "Abgeleitetes Volumen von Volumenobjekten." },
+    "reuse": { "en": "Derived volume for solid objects.", "de": "Abgeleitetes Volumen von Volumenobjekten." }
+  },
+  "unit": "volume",
+  "sources": {
+    "typologies": [
+      "spatial.shape.solid.sphere",
+      "spatial.shape.solid.cylinder",
+      "spatial.shape.primitive.box",
+      "spatial.shape.solid.boolean-union",
+      "spatial.shape.solid.boolean-difference",
+      "spatial.shape.solid.boolean-intersection",
+      "spatial.shape.feature.extrude-wire"
+    ]
+  },
+  "output": {
+    "volume": 0.0
+  }
+}

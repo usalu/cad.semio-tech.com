@@ -1,0 +1,27 @@
+{
+  "schema": "spatial.typology",
+  "id": "energy.energy.externalwall",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "External Wall", "de": "Außenwand" },
+    "reuse": { "en": "External Wall", "de": "Außenwand" }
+  },
+  "description": {
+    "native": { "en": "Joined touching external surfaces of the same material with openings cut out.", "de": "Zusammengefügte, sich berührende Außenflächen desselben Materials mit ausgeschnittenen Öffnungen." },
+    "reuse": { "en": "Joined touching external surfaces of the same material with openings cut out.", "de": "Zusammengefügte, sich berührende Außenflächen desselben Materials mit ausgeschnittenen Öffnungen." }
+  },
+  "actions": [],
+  "interactions": ["energy.energy.constructExternalWall"],
+  "primitiveKinds": ["surface"],
+  "style": {
+    "color": "#C4785A",
+    "edgeColor": "#8B4F38",
+    "opacity": 0.74,
+    "pattern": {
+      "kind": "dots",
+      "spacing": 0.4,
+      "lineWidth": 0.06,
+      "color": "#6B3828"
+    }
+  }
+}

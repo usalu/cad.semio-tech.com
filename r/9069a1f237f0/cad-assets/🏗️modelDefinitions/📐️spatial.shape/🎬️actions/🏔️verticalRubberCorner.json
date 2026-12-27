@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "box.verticalRubberCorner",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Box Vertical Rubber Corner", "de": "Obere Quaderecke als Gummiband führen" },
+    "reuse": { "en": "Box Vertical Rubber Corner", "de": "Obere Quaderecke als Gummiband führen" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "energy.energy.constructExternalWallFromSurface",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Construct External Wall From Surface", "de": "Außenwand aus Fläche konstruieren" },
+    "reuse": { "en": "Construct External Wall From Surface", "de": "Außenwand aus Fläche konstruieren" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

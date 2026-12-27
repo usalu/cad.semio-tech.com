@@ -1,0 +1,628 @@
+{
+  "schema": "spatial.interaction",
+  "id": "surface.construct",
+  "version": "1.0.0",
+  "label": {"native": {"en": "Construct Surface", "de": "Fläche konstruieren"}, "reuse": {"en": "Construct Surface", "de": "Fläche konstruieren"}},
+  "key": "s",
+  "invocation": "callable",
+  "guards": [
+    {
+      "name": "hasSurfaceResult",
+      "expr": {
+        "kind": "any",
+        "args": [
+          {"kind": "exists", "target": {"root": "context", "segments": [{"kind": "field", "name": "faceId"}]}},
+          {"kind": "exists", "target": {"root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]}},
+          {"kind": "exists", "target": {"root": "context", "segments": [{"kind": "field", "name": "targets"}]}},
+          {"kind": "exists", "target": {"root": "context", "segments": [{"kind": "field", "name": "points"}]}},
+          {"kind": "exists", "target": {"root": "context", "segments": [{"kind": "field", "name": "wireIds"}]}}
+        ]
+      }
+    },
+    {
+      "name": "hasFace",
+      "expr": {
+        "kind": "exists",
+        "target": {"root": "event", "segments": [{"kind": "field", "name": "targets"}, {"kind": "index", "index": 0}, {"kind": "field", "name": "id"}]}
+      }
+    }
+  ],
+  "machine": {
+    "initial": "choose_mode",
+    "states": [
+      {
+        "name": "choose_mode",
+        "on": [
+          {
+            "event": "mode.rectangle",
+            "transitions": [
+              {
+                "target": "committed",
+                "key": "g",
+                "label": {"native": {"en": "Rectangle", "de": "Rechteck"}, "reuse": {"en": "Rectangle", "de": "Rechteck"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]},
+                    "value": {"kind": "const", "value": "rectangle"}
+                  },
+                  {
+                    "mutation": "interaction.call",
+                    "interaction": "surface.plane",
+                    "outputs": [
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "faceId"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "faceId"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "wireId"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "wireId"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "wireIds"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "wireIds"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "curves"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "points"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "points"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "targets"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "targets"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]}
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "mode.pick",
+            "transitions": [
+              {
+                "target": "pick_face",
+                "key": "p",
+                "label": {"native": {"en": "Pick face", "de": "Seitenfläche wählen"}, "reuse": {"en": "Pick face", "de": "Seitenfläche wählen"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]},
+                    "value": {"kind": "const", "value": "pick"}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "mode.lineExtrude",
+            "transitions": [
+              {
+                "target": "extrude_after_curve",
+                "key": "e",
+                "label": {"native": {"en": "Line + extrude", "de": "Linie + Extrusion"}, "reuse": {"en": "Line + extrude", "de": "Linie + Extrusion"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]},
+                    "value": {"kind": "const", "value": "lineExtrude"}
+                  },
+                  {
+                    "mutation": "interaction.call",
+                    "interaction": "curve.line",
+                    "outputs": [
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "wireId"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "wireId"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "wireIds"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "wireIds"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "curves"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "targets"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "targets"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "points"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "points"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "curveConstructMode"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curveConstructMode"}]}
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "mode.loft",
+            "transitions": [
+              {
+                "target": "loft_run",
+                "key": "l",
+                "label": {"native": {"en": "Loft curves", "de": "Kurven loften"}, "reuse": {"en": "Loft curves", "de": "Kurven loften"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]},
+                    "value": {"kind": "const", "value": "loft"}
+                  },
+                  {
+                    "mutation": "interaction.call",
+                    "interaction": "curve.construct",
+                    "outputs": [
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "wireId"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "wireId"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "wireIds"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "wireIds"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "curves"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "targets"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "targets"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "points"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "points"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "curveConstructMode"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curveConstructMode"}]}
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "mode.sweep1",
+            "transitions": [
+              {
+                "target": "committed",
+                "key": "w",
+                "label": {"native": {"en": "Sweep 1", "de": "Sweep 1"}, "reuse": {"en": "Sweep 1", "de": "Sweep 1"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]},
+                    "value": {"kind": "const", "value": "sweep1"}
+                  },
+                  {
+                    "mutation": "interaction.call",
+                    "interaction": "surface.sweep1",
+                    "outputs": [
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "faceId"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "faceId"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "wireId"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "wireId"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "wireIds"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "wireIds"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "curves"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "points"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "points"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "targets"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "targets"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]}
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "mode.sweep2",
+            "transitions": [
+              {
+                "target": "committed",
+                "key": "t",
+                "label": {"native": {"en": "Sweep 2", "de": "Sweep 2"}, "reuse": {"en": "Sweep 2", "de": "Sweep 2"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]},
+                    "value": {"kind": "const", "value": "sweep2"}
+                  },
+                  {
+                    "mutation": "interaction.call",
+                    "interaction": "surface.sweep2",
+                    "outputs": [
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "faceId"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "faceId"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "wireId"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "wireId"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "wireIds"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "wireIds"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "curves"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "points"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "points"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "targets"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "targets"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]}
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "mode.network",
+            "transitions": [
+              {
+                "target": "committed",
+                "key": "n",
+                "label": {"native": {"en": "Network surface", "de": "Netzfläche"}, "reuse": {"en": "Network surface", "de": "Netzfläche"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]},
+                    "value": {"kind": "const", "value": "network"}
+                  },
+                  {
+                    "mutation": "interaction.call",
+                    "interaction": "surface.networkSrf",
+                    "outputs": [
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "faceId"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "faceId"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "wireId"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "wireId"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "wireIds"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "wireIds"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "curves"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "points"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "points"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "targets"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "targets"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]}
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "cancel",
+            "transitions": [
+              {"target": "choose_mode", "key": "x", "label": {"native": {"en": "Cancel", "de": "Abbrechen"}, "reuse": {"en": "Cancel", "de": "Abbrechen"}}}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "pick_face",
+        "selection": {
+          "accept": ["face"],
+          "multiple": false,
+          "prompt": {
+            "native": {"en": "Pick an existing face", "de": "Vorhandene Fläche anklicken"},
+            "reuse": {"en": "Pick an existing face", "de": "Vorhandene Fläche anklicken"}
+          }
+        },
+        "on": [
+          {
+            "event": "selection.changed",
+            "transitions": [
+              {
+                "target": "committed",
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "faceId"}]},
+                    "value": {
+                      "kind": "path",
+                      "root": "event",
+                      "segments": [{"kind": "field", "name": "targets"}, {"kind": "index", "index": 0}, {"kind": "field", "name": "id"}]
+                    }
+                  }
+                ],
+                "guard": "hasFace"
+              }
+            ]
+          },
+          {
+            "event": "undo.pick",
+            "transitions": [
+              {
+                "target": "choose_mode",
+                "key": "u",
+                "label": {"native": {"en": "Back one step", "de": "Einen Schritt zurück"}, "reuse": {"en": "Back one step", "de": "Einen Schritt zurück"}},
+                "effects": [
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]}},
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "faceId"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "event": "cancel",
+            "transitions": [
+              {"target": "choose_mode", "key": "x", "label": {"native": {"en": "Cancel", "de": "Abbrechen"}, "reuse": {"en": "Cancel", "de": "Abbrechen"}}}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "extrude_after_curve",
+        "on": [
+          {
+            "event": "confirm",
+            "transitions": [
+              {
+                "target": "committed",
+                "key": "f",
+                "label": {"native": {"en": "Extrude the line", "de": "Linie extrudieren"}, "reuse": {"en": "Extrude the line", "de": "Linie extrudieren"}},
+                "effects": [
+                  {
+                    "mutation": "interaction.call",
+                    "interaction": "surface.extrudeCrv",
+                    "outputs": [
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "faceId"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "faceId"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "wireId"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "wireId"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "wireIds"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "wireIds"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "curves"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "points"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "points"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "targets"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "targets"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]}
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "undo.pick",
+            "transitions": [
+              {
+                "target": "choose_mode",
+                "key": "u",
+                "label": {"native": {"en": "Back one step", "de": "Einen Schritt zurück"}, "reuse": {"en": "Back one step", "de": "Einen Schritt zurück"}},
+                "effects": [
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]}},
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "faceId"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "event": "cancel",
+            "transitions": [
+              {"target": "choose_mode", "key": "x", "label": {"native": {"en": "Cancel", "de": "Abbrechen"}, "reuse": {"en": "Cancel", "de": "Abbrechen"}}}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "loft_run",
+        "on": [
+          {
+            "event": "confirm",
+            "transitions": [
+              {
+                "target": "committed",
+                "key": "f",
+                "label": {"native": {"en": "Loft the curves", "de": "Kurven loften"}, "reuse": {"en": "Loft the curves", "de": "Kurven loften"}},
+                "effects": [
+                  {
+                    "mutation": "interaction.call",
+                    "interaction": "surface.loft",
+                    "outputs": [
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "faceId"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "faceId"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "wireId"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "wireId"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "wireIds"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "wireIds"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "curves"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "curves"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "points"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "points"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "targets"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "targets"}]}
+                      },
+                      {
+                        "target": {"root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]},
+                        "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]}
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "undo.pick",
+            "transitions": [
+              {
+                "target": "choose_mode",
+                "key": "u",
+                "label": {"native": {"en": "Back one step", "de": "Einen Schritt zurück"}, "reuse": {"en": "Back one step", "de": "Einen Schritt zurück"}},
+                "effects": [
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "surfaceConstructMode"}]}},
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "faceId"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "event": "cancel",
+            "transitions": [
+              {"target": "choose_mode", "key": "x", "label": {"native": {"en": "Cancel", "de": "Abbrechen"}, "reuse": {"en": "Cancel", "de": "Abbrechen"}}}
+            ]
+          }
+        ]
+      },
+      {"name": "committed", "final": true}
+    ]
+  },
+  "display": {
+    "states": [
+      {
+        "state": "choose_mode",
+        "items": [
+          {
+            "kind": "label",
+            "id": "prompt",
+            "role": "prompt",
+            "text": {
+              "native": {
+                "en": "Choose how to build the surface",
+                "de": "Art der Fläche wählen"
+              },
+              "reuse": {
+                "en": "Choose how to build the surface",
+                "de": "Art der Fläche wählen"
+              }
+            },
+            "position": {"kind": "const", "value": [0, 0, 0.6]}
+          }
+        ]
+      },
+      {
+        "state": "pick_face",
+        "items": [
+          {
+            "kind": "label",
+            "id": "prompt",
+            "role": "prompt",
+            "text": {
+              "native": {"en": "Pick an existing face", "de": "Vorhandene Fläche anklicken"},
+              "reuse": {"en": "Pick an existing face", "de": "Vorhandene Fläche anklicken"}
+            },
+            "position": {"kind": "const", "value": [0, 0, 0.6]}
+          }
+        ]
+      },
+      {
+        "state": "extrude_after_curve",
+        "items": [
+          {
+            "kind": "label",
+            "id": "prompt",
+            "role": "prompt",
+            "text": {
+              "native": {"en": "Click or press Enter to extrude the line into a surface", "de": "Klicken oder Enter drücken, um die Linie zur Fläche zu extrudieren"},
+              "reuse": {"en": "Click or press Enter to extrude the line into a surface", "de": "Klicken oder Enter drücken, um die Linie zur Fläche zu extrudieren"}
+            },
+            "position": {"kind": "const", "value": [0, 0, 0.6]}
+          }
+        ]
+      },
+      {
+        "state": "loft_run",
+        "items": [
+          {
+            "kind": "label",
+            "id": "prompt",
+            "role": "prompt",
+            "text": {
+              "native": {"en": "Click or press Enter to loft the curves", "de": "Klicken oder Enter drücken, um die Kurven zu loften"},
+              "reuse": {"en": "Click or press Enter to loft the curves", "de": "Klicken oder Enter drücken, um die Kurven zu loften"}
+            },
+            "position": {"kind": "const", "value": [0, 0, 0.6]}
+          }
+        ]
+      }
+    ]
+  },
+  "commit": {"when": "hasSurfaceResult", "fromStates": ["committed"], "operation": {"kind": "action", "action": "command.finish", "params": {}}}
+}

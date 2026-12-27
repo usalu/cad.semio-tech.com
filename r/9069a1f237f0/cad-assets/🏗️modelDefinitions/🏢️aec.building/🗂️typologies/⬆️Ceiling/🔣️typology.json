@@ -1,0 +1,21 @@
+{
+  "schema": "spatial.typology",
+  "id": "building.building.ceiling",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Ceiling", "de": "Decke" },
+    "reuse": { "en": "Ceiling", "de": "Decke" }
+  },
+  "description": {
+    "native": { "en": "Interior overhead planar element.", "de": "Ebenes Bauteil über dem Innenraum." },
+    "reuse": { "en": "Interior overhead planar element.", "de": "Ebenes Bauteil über dem Innenraum." }
+  },
+  "primitiveKinds": ["surface"],
+  "style": {
+    "color": "#E8E4DC",
+    "edgeColor": "#A8A49C",
+    "opacity": 0.72
+  },
+  "actions": [],
+  "interactions": ["building.building.placeCeiling"]
+}

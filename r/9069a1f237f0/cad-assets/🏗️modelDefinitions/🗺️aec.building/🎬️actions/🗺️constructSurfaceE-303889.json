@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "structure.surfacefem.constructSurfaceElementFromSurface",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Construct Surface Element From Surface", "de": "Flächenelement aus Fläche konstruieren" },
+    "reuse": { "en": "Construct Surface Element From Surface", "de": "Flächenelement aus Fläche konstruieren" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spatial.typology",
+  "id": "spatial.shape.curve.interpolate-curve",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Interpolate Curve", "de": "Interpolationskurve" },
+    "reuse": { "en": "Interpolate Curve", "de": "Interpolationskurve" }
+  },
+  "description": {
+    "native": { "en": "Typology produced by curve.interpolate-curve.", "de": "Typologie, die von curve.interpolate-curve erzeugt wird." },
+    "reuse": { "en": "Typology produced by curve.interpolate-curve.", "de": "Typologie, die von curve.interpolate-curve erzeugt wird." }
+  },
+  "actions": ["command.finish", "command.addPoint"],
+  "interactions": ["curve.interpolateCurve"],
+  "primitiveKinds": ["curve"]
+}

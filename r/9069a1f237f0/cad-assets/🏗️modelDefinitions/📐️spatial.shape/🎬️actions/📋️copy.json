@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "transform.copy",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Copy", "de": "Kopieren" },
+    "reuse": { "en": "Copy", "de": "Kopieren" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

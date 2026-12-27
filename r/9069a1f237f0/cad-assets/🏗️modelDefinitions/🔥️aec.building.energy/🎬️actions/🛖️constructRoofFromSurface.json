@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "energy.energy.constructRoofFromSurface",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Construct Roof From Surface", "de": "Dach aus Fläche konstruieren" },
+    "reuse": { "en": "Construct Roof From Surface", "de": "Dach aus Fläche konstruieren" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

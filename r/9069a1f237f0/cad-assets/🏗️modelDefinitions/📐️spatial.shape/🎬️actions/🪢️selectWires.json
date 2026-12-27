@@ -1,0 +1,43 @@
+{
+  "schema": "spatial.action",
+  "id": "selection.selectWires",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Select Wires", "de": "Kantenzüge auswählen" },
+    "reuse": { "en": "Select Wires", "de": "Kantenzüge auswählen" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.selection.apply",
+      "args": {
+        "operation": {
+          "kind": "const",
+          "value": "selectKinds"
+        },
+        "seedTargets": {
+          "kind": "path",
+          "root": "params",
+          "segments": [
+            {
+              "kind": "field",
+              "name": "seedTargets"
+            }
+          ]
+        },
+        "kinds": {
+          "kind": "const",
+          "value": ["wire"]
+        }
+      },
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

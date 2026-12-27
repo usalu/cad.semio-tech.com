@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "energy.energy.constructWindowsFromSurface",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Construct Windows From Surface", "de": "Fenster aus Fläche konstruieren" },
+    "reuse": { "en": "Construct Windows From Surface", "de": "Fenster aus Fläche konstruieren" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

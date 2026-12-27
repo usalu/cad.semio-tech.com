@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "structure.structure.constructOneWayReinforcedConcreteSlabFromSurface",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Construct One Way Reinforced Concrete Slab From Surface", "de": "Einachsig gespannte Stahlbetonplatte aus Fläche konstruieren" },
+    "reuse": { "en": "Construct One Way Reinforced Concrete Slab From Surface", "de": "Einachsig gespannte Stahlbetonplatte aus Fläche konstruieren" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

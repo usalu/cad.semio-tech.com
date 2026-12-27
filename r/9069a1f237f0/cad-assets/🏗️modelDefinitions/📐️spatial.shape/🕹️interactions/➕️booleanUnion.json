@@ -1,0 +1,283 @@
+{
+  "schema": "spatial.interaction",
+  "id": "solid.booleanUnion",
+  "version": "1.0.0",
+  "label": {"native": {"en": "Boolean Union", "de": "Boolesche Vereinigung"}, "reuse": {"en": "Boolean Union", "de": "Boolesche Vereinigung"}},
+  "key": "v",
+  "produces": {"typology": "spatial.shape.solid.boolean-union"},
+  "definitions": [
+    {
+      "name": "selectedCount",
+      "value": {
+        "kind": "if",
+        "condition": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "targets"}]},
+        "then": {"kind": "call", "function": "count", "args": [{"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "targets"}]}]},
+        "else": {"kind": "const", "value": 0}
+      }
+    }
+  ],
+  "guards": [
+    {
+      "name": "enough",
+      "expr": {"kind": "binop", "operation": ">=", "left": {"kind": "definition", "name": "selectedCount"}, "right": {"kind": "const", "value": 2}}
+    }
+  ],
+  "machine": {
+    "initial": "idle",
+    "states": [
+      {
+        "name": "idle",
+        "on": [
+          {
+            "event": "start",
+            "transitions": [
+              {
+                "target": "select_surfaces_or_polysurfaces_to_union",
+                "key": "s",
+                "label": {"native": {"en": "Start", "de": "Start"}, "reuse": {"en": "Start", "de": "Start"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+                    "value": {"kind": "const", "value": [0, 0, 0]}
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "points"}]},
+                    "value": {"kind": "const", "value": {}}
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "targets"}]},
+                    "value": {"kind": "const", "value": []}
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "select_surfaces_or_polysurfaces_to_union",
+        "selection": {
+          "accept": ["shell", "solid"],
+          "multiple": true,
+          "prompt": {
+            "native": {"en": "Select the surfaces or solids to unite", "de": "Zu vereinende Flächen oder Körper auswählen"},
+            "reuse": {"en": "Select the surfaces or solids to unite", "de": "Zu vereinende Flächen oder Körper auswählen"}
+          }
+        },
+        "on": [
+          {
+            "event": "selection.changed",
+            "transitions": [
+              {
+                "target": "select_surfaces_or_polysurfaces_to_union",
+                "key": "s",
+                "label": {"native": {"en": "Select", "de": "Auswählen"}, "reuse": {"en": "Select", "de": "Auswählen"}},
+                "effects": [
+                  {
+                    "mutation": "action",
+                    "action": "command.addSelection",
+                    "params": {
+                      "field": {"kind": "const", "value": "targets"},
+                      "targets": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "targets"}]}
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "confirm",
+            "transitions": [
+              {
+                "target": "committed",
+                "guard": "enough",
+                "key": "f",
+                "label": {"native": {"en": "Unite", "de": "Vereinigen"}, "reuse": {"en": "Unite", "de": "Vereinigen"}}
+              }
+            ]
+          },
+          {
+            "event": "contextmenu",
+            "transitions": [
+              {
+                "target": "committed",
+                "guard": "enough",
+                "key": "RightClick",
+                "label": {"native": {"en": "Unite", "de": "Vereinigen"}, "reuse": {"en": "Unite", "de": "Vereinigen"}}
+              }
+            ]
+          },
+          {
+            "event": "undo.pick",
+            "transitions": [
+              {
+                "target": "select_surfaces_or_polysurfaces_to_union",
+                "key": "u",
+                "label": {"native": {"en": "Clear selection", "de": "Auswahl leeren"}, "reuse": {"en": "Clear selection", "de": "Auswahl leeren"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "targets"}]},
+                    "value": {"kind": "const", "value": []}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "cancel",
+            "transitions": [
+              {"target": "idle", "key": "x", "label": {"native": {"en": "Cancel", "de": "Abbrechen"}, "reuse": {"en": "Cancel", "de": "Abbrechen"}}}
+            ]
+          }
+        ]
+      },
+      {"name": "committed", "final": true}
+    ]
+  },
+  "display": {
+    "states": [
+      {
+        "state": "select_surfaces_or_polysurfaces_to_union",
+        "items": [
+          {
+            "kind": "label",
+            "id": "select_surfaces_or_polysurfaces_to_union-prompt",
+            "role": "prompt",
+            "text": {
+              "native": {
+                "en": "Select the surfaces or solids to unite, then press Enter",
+                "de": "Zu vereinende Flächen oder Körper wählen, dann Enter drücken"
+              },
+              "reuse": {
+                "en": "Select the surfaces or solids to unite, then press Enter",
+                "de": "Zu vereinende Flächen oder Körper wählen, dann Enter drücken"
+              }
+            },
+            "position": {"kind": "const", "value": [0, 0.25, 1.55]}
+          },
+          {
+            "kind": "preview",
+            "id": "select_surfaces_or_polysurfaces_to_union-preview",
+            "role": "preview",
+            "previewKind": "boolean-union",
+            "params": {
+              "cursor": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+              "points": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "points"}]},
+              "targets": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "targets"}]}
+            }
+          },
+          {
+            "kind": "label",
+            "id": "too-few",
+            "role": "info",
+            "text": {
+              "native": {"en": "Select at least two objects", "de": "Mindestens zwei Objekte auswählen"},
+              "reuse": {"en": "Select at least two objects", "de": "Mindestens zwei Objekte auswählen"}
+            },
+            "position": {
+              "kind": "if",
+              "condition": {"kind": "binop", "operation": "<", "left": {"kind": "definition", "name": "selectedCount"}, "right": {"kind": "const", "value": 2}},
+              "then": {"kind": "const", "value": [0, 0.25, 1.3]},
+              "else": {"kind": "const", "value": null}
+            },
+            "tone": {"kind": "const", "value": "warning"}
+          },
+          {
+            "kind": "readout",
+            "id": "readout",
+            "rows": [
+              {
+                "id": "objects",
+                "label": {
+                  "native": {"en": "Objects to unite", "de": "Zu vereinende Objekte"},
+                  "reuse": {"en": "Objects to unite", "de": "Zu vereinende Objekte"}
+                },
+                "value": {"kind": "definition", "name": "selectedCount"},
+                "quantity": "count",
+                "tone": {
+                  "kind": "if",
+                  "condition": {
+                    "kind": "binop",
+                    "operation": ">=",
+                    "left": {"kind": "definition", "name": "selectedCount"},
+                    "right": {"kind": "const", "value": 2}
+                  },
+                  "then": {"kind": "const", "value": "good"},
+                  "else": {"kind": "const", "value": "warning"}
+                }
+              }
+            ]
+          },
+          {"kind": "result", "id": "result", "role": "result"},
+          {
+            "kind": "readout",
+            "id": "result-readout",
+            "rows": [
+              {
+                "id": "volume",
+                "label": {"native": {"en": "Volume", "de": "Volumen"}, "reuse": {"en": "Volume", "de": "Volumen"}},
+                "value": {"kind": "path", "root": "result", "segments": [{"kind": "field", "name": "volume"}]},
+                "quantity": "volume"
+              },
+              {
+                "id": "overlapVolume",
+                "label": {"native": {"en": "Overlap", "de": "Überlappung"}, "reuse": {"en": "Overlap", "de": "Überlappung"}},
+                "value": {"kind": "path", "root": "result", "segments": [{"kind": "field", "name": "overlapVolume"}]},
+                "quantity": "volume"
+              },
+              {
+                "id": "parts",
+                "label": {"native": {"en": "Parts", "de": "Teile"}, "reuse": {"en": "Parts", "de": "Teile"}},
+                "value": {"kind": "path", "root": "result", "segments": [{"kind": "field", "name": "parts"}]},
+                "quantity": "count"
+              },
+              {
+                "id": "reason",
+                "label": {"native": {"en": "Not possible", "de": "Nicht möglich"}, "reuse": {"en": "Not possible", "de": "Nicht möglich"}},
+                "value": {
+                  "kind": "if",
+                  "condition": {
+                    "kind": "all",
+                    "args": [
+                      {
+                        "kind": "binop",
+                        "operation": "==",
+                        "left": {"kind": "path", "root": "result", "segments": [{"kind": "field", "name": "status"}]},
+                        "right": {"kind": "const", "value": "refused"}
+                      },
+                      {"kind": "binop", "operation": ">=", "left": {"kind": "definition", "name": "selectedCount"}, "right": {"kind": "const", "value": 2}}
+                    ]
+                  },
+                  "then": {"kind": "path", "root": "result", "segments": [{"kind": "field", "name": "reason"}]},
+                  "else": {"kind": "const", "value": null}
+                },
+                "quantity": "plain",
+                "tone": {"kind": "const", "value": "error"}
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "interaction": {
+    "spatialGroundPick": false,
+    "pickDisabledStates": ["idle", "committed"],
+    "groundPointerMoveStates": [],
+    "heightDragStates": [],
+    "verticalRodStates": [],
+    "heightConfirmState": null
+  },
+  "commit": {
+    "fromStates": ["committed"],
+    "operation": {
+      "kind": "action",
+      "action": "solid.union",
+      "params": {"targets": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "targets"}]}}
+    }
+  }
+}

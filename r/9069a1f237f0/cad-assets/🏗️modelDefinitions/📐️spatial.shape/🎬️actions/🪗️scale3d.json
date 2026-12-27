@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "transform.scale3d",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Scale 3D", "de": "Skalieren 3D" },
+    "reuse": { "en": "Scale 3D", "de": "Skalieren 3D" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

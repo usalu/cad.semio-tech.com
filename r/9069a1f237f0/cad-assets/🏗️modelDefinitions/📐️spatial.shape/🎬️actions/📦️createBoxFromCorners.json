@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "primitive.createBoxFromCorners",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Create Box From Corners", "de": "Quader aus Ecken erstellen" },
+    "reuse": { "en": "Create Box From Corners", "de": "Quader aus Ecken erstellen" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

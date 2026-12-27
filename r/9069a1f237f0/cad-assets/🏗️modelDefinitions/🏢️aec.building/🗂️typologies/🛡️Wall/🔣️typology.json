@@ -1,0 +1,21 @@
+{
+  "schema": "spatial.typology",
+  "id": "building.building.wall",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Wall", "de": "Wand" },
+    "reuse": { "en": "Wall", "de": "Wand" }
+  },
+  "description": {
+    "native": { "en": "Vertical planar enclosure element.", "de": "Vertikales ebenes Abschlusselement." },
+    "reuse": { "en": "Vertical planar enclosure element.", "de": "Vertikales ebenes Abschlusselement." }
+  },
+  "primitiveKinds": ["surface"],
+  "style": {
+    "color": "#C4785A",
+    "edgeColor": "#8B4F38",
+    "opacity": 0.74
+  },
+  "actions": [],
+  "interactions": ["building.building.placeWall"]
+}

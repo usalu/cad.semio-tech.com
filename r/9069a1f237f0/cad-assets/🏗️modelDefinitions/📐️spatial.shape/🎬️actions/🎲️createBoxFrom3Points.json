@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "primitive.createBoxFrom3Points",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Create Box From 3 Points", "de": "Quader aus 3 Punkten erstellen" },
+    "reuse": { "en": "Create Box From 3 Points", "de": "Quader aus 3 Punkten erstellen" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

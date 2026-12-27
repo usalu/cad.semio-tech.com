@@ -1,0 +1,599 @@
+{
+  "schema": "spatial.interaction",
+  "id": "solid.booleanDifference",
+  "version": "1.0.0",
+  "label": {"native": {"en": "Boolean Difference", "de": "Boolesche Differenz"}, "reuse": {"en": "Boolean Difference", "de": "Boolesche Differenz"}},
+  "key": "g",
+  "produces": {"typology": "spatial.shape.solid.boolean-difference"},
+  "definitions": [
+    {
+      "name": "groupsDiffer",
+      "value": {
+        "kind": "binop",
+        "operation": "!=",
+        "left": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cutterObjects"}]},
+        "right": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "baseObjects"}]}
+      }
+    },
+    {
+      "name": "baseCount",
+      "value": {
+        "kind": "if",
+        "condition": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "baseObjects"}]},
+        "then": {"kind": "call", "function": "count", "args": [{"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "baseObjects"}]}]},
+        "else": {"kind": "const", "value": 0}
+      }
+    },
+    {
+      "name": "cutterCount",
+      "value": {
+        "kind": "if",
+        "condition": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cutterObjects"}]},
+        "then": {"kind": "call", "function": "count", "args": [{"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cutterObjects"}]}]},
+        "else": {"kind": "const", "value": 0}
+      }
+    },
+    {
+      "name": "cuttersReady",
+      "value": {
+        "kind": "all",
+        "args": [
+          {"kind": "binop", "operation": ">=", "left": {"kind": "definition", "name": "cutterCount"}, "right": {"kind": "const", "value": 1}},
+          {"kind": "definition", "name": "groupsDiffer"}
+        ]
+      }
+    },
+    {
+      "name": "cutterTone",
+      "value": {
+        "kind": "if",
+        "condition": {"kind": "binop", "operation": ">=", "left": {"kind": "definition", "name": "cutterCount"}, "right": {"kind": "const", "value": 1}},
+        "then": {"kind": "const", "value": "good"},
+        "else": {"kind": "const", "value": "warning"}
+      }
+    }
+  ],
+  "guards": [
+    {
+      "name": "hasFirst",
+      "expr": {"kind": "binop", "operation": ">=", "left": {"kind": "definition", "name": "baseCount"}, "right": {"kind": "const", "value": 1}}
+    },
+    {"name": "hasSecond", "expr": {"kind": "definition", "name": "cuttersReady"}},
+    {
+      "name": "freshPick",
+      "expr": {
+        "kind": "binop",
+        "operation": "!=",
+        "left": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "targets"}]},
+        "right": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "lastPick"}]}
+      }
+    }
+  ],
+  "machine": {
+    "initial": "idle",
+    "states": [
+      {
+        "name": "idle",
+        "on": [
+          {
+            "event": "start",
+            "transitions": [
+              {
+                "target": "select_surfaces_or_polysurfaces_to_subtract_from",
+                "key": "s",
+                "label": {"native": {"en": "Start", "de": "Start"}, "reuse": {"en": "Start", "de": "Start"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+                    "value": {"kind": "const", "value": [0, 0, 0]}
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "points"}]},
+                    "value": {"kind": "const", "value": {}}
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "targets"}]},
+                    "value": {"kind": "const", "value": []}
+                  },
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "baseObjects"}]}},
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "lastPick"}]}},
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "cutterObjects"}]}},
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "swapBuffer"}]}}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "select_surfaces_or_polysurfaces_to_subtract_from",
+        "selection": {
+          "accept": ["shell", "solid"],
+          "multiple": true,
+          "prompt": {
+            "native": {"en": "Select the objects to subtract from", "de": "Objekte auswählen, von denen abgezogen wird"},
+            "reuse": {"en": "Select the objects to subtract from", "de": "Objekte auswählen, von denen abgezogen wird"}
+          }
+        },
+        "on": [
+          {
+            "event": "selection.changed",
+            "transitions": [
+              {
+                "target": "select_surfaces_or_polysurfaces_to_subtract_from",
+                "key": "s",
+                "label": {"native": {"en": "Select", "de": "Auswählen"}, "reuse": {"en": "Select", "de": "Auswählen"}},
+                "effects": [
+                  {
+                    "mutation": "action",
+                    "action": "command.addSelection",
+                    "params": {
+                      "field": {"kind": "const", "value": "baseObjects"},
+                      "targets": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "targets"}]}
+                    }
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "lastPick"}]},
+                    "value": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "targets"}]}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "confirm",
+            "transitions": [
+              {
+                "target": "select_surfaces_or_polysurfaces_to_subtract_with",
+                "guard": "hasFirst",
+                "key": "f",
+                "label": {
+                  "native": {"en": "Next: second group", "de": "Weiter: zweite Gruppe"},
+                  "reuse": {"en": "Next: second group", "de": "Weiter: zweite Gruppe"}
+                }
+              }
+            ]
+          },
+          {
+            "event": "contextmenu",
+            "transitions": [
+              {
+                "target": "select_surfaces_or_polysurfaces_to_subtract_with",
+                "guard": "hasFirst",
+                "key": "RightClick",
+                "label": {
+                  "native": {"en": "Next: second group", "de": "Weiter: zweite Gruppe"},
+                  "reuse": {"en": "Next: second group", "de": "Weiter: zweite Gruppe"}
+                }
+              }
+            ]
+          },
+          {
+            "event": "undo.pick",
+            "transitions": [
+              {
+                "target": "select_surfaces_or_polysurfaces_to_subtract_from",
+                "key": "u",
+                "label": {"native": {"en": "Clear selection", "de": "Auswahl leeren"}, "reuse": {"en": "Clear selection", "de": "Auswahl leeren"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "baseObjects"}]},
+                    "value": {"kind": "const", "value": []}
+                  },
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "lastPick"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "event": "cancel",
+            "transitions": [
+              {"target": "idle", "key": "x", "label": {"native": {"en": "Cancel", "de": "Abbrechen"}, "reuse": {"en": "Cancel", "de": "Abbrechen"}}}
+            ]
+          }
+        ]
+      },
+      {
+        "name": "select_surfaces_or_polysurfaces_to_subtract_with",
+        "selection": {
+          "accept": ["shell", "solid"],
+          "multiple": true,
+          "prompt": {
+            "native": {"en": "Select the objects to subtract", "de": "Abzuziehende Objekte auswählen"},
+            "reuse": {"en": "Select the objects to subtract", "de": "Abzuziehende Objekte auswählen"}
+          }
+        },
+        "on": [
+          {
+            "event": "selection.changed",
+            "transitions": [
+              {
+                "target": "select_surfaces_or_polysurfaces_to_subtract_with",
+                "guard": "freshPick",
+                "key": "s",
+                "label": {"native": {"en": "Select", "de": "Auswählen"}, "reuse": {"en": "Select", "de": "Auswählen"}},
+                "effects": [
+                  {
+                    "mutation": "action",
+                    "action": "command.addSelection",
+                    "params": {
+                      "field": {"kind": "const", "value": "cutterObjects"},
+                      "targets": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "targets"}]}
+                    }
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "lastPick"}]},
+                    "value": {"kind": "path", "root": "event", "segments": [{"kind": "field", "name": "targets"}]}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "confirm",
+            "transitions": [
+              {
+                "target": "committed",
+                "guard": "hasSecond",
+                "key": "f",
+                "label": {"native": {"en": "Subtract", "de": "Abziehen"}, "reuse": {"en": "Subtract", "de": "Abziehen"}}
+              }
+            ]
+          },
+          {
+            "event": "contextmenu",
+            "transitions": [
+              {
+                "target": "committed",
+                "guard": "hasSecond",
+                "key": "RightClick",
+                "label": {"native": {"en": "Subtract", "de": "Abziehen"}, "reuse": {"en": "Subtract", "de": "Abziehen"}}
+              }
+            ]
+          },
+          {
+            "event": "mode.swap",
+            "transitions": [
+              {
+                "guard": "hasSecond",
+                "key": "w",
+                "label": {"native": {"en": "Swap the two groups", "de": "Gruppen tauschen"}, "reuse": {"en": "Swap the two groups", "de": "Gruppen tauschen"}},
+                "effects": [
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "swapBuffer"}]},
+                    "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "baseObjects"}]}
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "baseObjects"}]},
+                    "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cutterObjects"}]}
+                  },
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "cutterObjects"}]},
+                    "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "swapBuffer"}]}
+                  },
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "swapBuffer"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "event": "undo.pick",
+            "transitions": [
+              {
+                "target": "select_surfaces_or_polysurfaces_to_subtract_from",
+                "key": "u",
+                "label": {
+                  "native": {"en": "Back to the first group", "de": "Zurück zur ersten Gruppe"},
+                  "reuse": {"en": "Back to the first group", "de": "Zurück zur ersten Gruppe"}
+                },
+                "effects": [
+                  {"mutation": "clear", "target": {"root": "context", "segments": [{"kind": "field", "name": "cutterObjects"}]}},
+                  {
+                    "mutation": "assign",
+                    "target": {"root": "context", "segments": [{"kind": "field", "name": "lastPick"}]},
+                    "value": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "baseObjects"}]}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "cancel",
+            "transitions": [
+              {"target": "idle", "key": "x", "label": {"native": {"en": "Cancel", "de": "Abbrechen"}, "reuse": {"en": "Cancel", "de": "Abbrechen"}}}
+            ]
+          }
+        ]
+      },
+      {"name": "committed", "final": true}
+    ]
+  },
+  "display": {
+    "states": [
+      {
+        "state": "select_surfaces_or_polysurfaces_to_subtract_from",
+        "items": [
+          {
+            "kind": "label",
+            "id": "select_surfaces_or_polysurfaces_to_subtract_from-prompt",
+            "role": "prompt",
+            "text": {
+              "native": {
+                "en": "Group 1 of 2: select the objects to keep, then press Enter",
+                "de": "Gruppe 1 von 2: zu behaltende Objekte auswählen, dann Enter"
+              },
+              "reuse": {"en": "Group 1 of 2: select the objects to keep, then press Enter", "de": "Gruppe 1 von 2: zu behaltende Objekte auswählen, dann Enter"}
+            },
+            "position": {"kind": "const", "value": [0, 0.25, 1.55]}
+          },
+          {
+            "kind": "preview",
+            "id": "select_surfaces_or_polysurfaces_to_subtract_from-preview",
+            "role": "preview",
+            "previewKind": "boolean-base",
+            "params": {
+              "cursor": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+              "points": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "points"}]},
+              "targets": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "baseObjects"}]}
+            }
+          },
+          {
+            "kind": "label",
+            "id": "nothing-selected",
+            "role": "info",
+            "text": {
+              "native": {"en": "Select at least one base object", "de": "Mindestens ein Basisobjekt auswählen"},
+              "reuse": {"en": "Select at least one base object", "de": "Mindestens ein Basisobjekt auswählen"}
+            },
+            "position": {
+              "kind": "if",
+              "condition": {"kind": "binop", "operation": "==", "left": {"kind": "definition", "name": "baseCount"}, "right": {"kind": "const", "value": 0}},
+              "then": {"kind": "const", "value": [0, 0.25, 1.3]},
+              "else": {"kind": "const", "value": null}
+            },
+            "tone": {"kind": "const", "value": "warning"}
+          },
+          {
+            "kind": "readout",
+            "id": "readout",
+            "rows": [
+              {
+                "id": "first",
+                "label": {"native": {"en": "Keep (base)", "de": "Behalten (Basis)"}, "reuse": {"en": "Keep (base)", "de": "Behalten (Basis)"}},
+                "value": {"kind": "definition", "name": "baseCount"},
+                "quantity": "count",
+                "tone": {
+                  "kind": "if",
+                  "condition": {"kind": "binop", "operation": ">=", "left": {"kind": "definition", "name": "baseCount"}, "right": {"kind": "const", "value": 1}},
+                  "then": {"kind": "const", "value": "good"},
+                  "else": {"kind": "const", "value": "warning"}
+                }
+              },
+              {
+                "id": "second",
+                "label": {
+                  "native": {"en": "Subtract (cutters)", "de": "Abziehen (Werkzeuge)"},
+                  "reuse": {"en": "Subtract (cutters)", "de": "Abziehen (Werkzeuge)"}
+                },
+                "value": {"kind": "definition", "name": "cutterCount"},
+                "quantity": "count",
+                "tone": {"kind": "definition", "name": "cutterTone"}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "state": "select_surfaces_or_polysurfaces_to_subtract_with",
+        "items": [
+          {
+            "kind": "label",
+            "id": "select_surfaces_or_polysurfaces_to_subtract_with-prompt",
+            "role": "prompt",
+            "text": {
+              "native": {
+                "en": "Select the objects to subtract, then press Enter",
+                "de": "Abzuziehende Objekte wählen, dann Enter drücken"
+              },
+              "reuse": {
+                "en": "Select the objects to subtract, then press Enter",
+                "de": "Abzuziehende Objekte wählen, dann Enter drücken"
+              }
+            },
+            "position": {"kind": "const", "value": [0, 0.25, 1.55]}
+          },
+          {
+            "kind": "preview",
+            "id": "select_surfaces_or_polysurfaces_to_subtract_with-first",
+            "role": "preview",
+            "previewKind": "boolean-base",
+            "params": {
+              "cursor": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+              "points": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "points"}]},
+              "targets": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "baseObjects"}]}
+            }
+          },
+          {
+            "kind": "preview",
+            "id": "select_surfaces_or_polysurfaces_to_subtract_with-preview",
+            "role": "preview",
+            "previewKind": "boolean-cutters",
+            "params": {
+              "cursor": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cursor"}]},
+              "points": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "points"}]},
+              "targets": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cutterObjects"}]}
+            }
+          },
+          {
+            "kind": "label",
+            "id": "nothing-selected",
+            "role": "info",
+            "text": {
+              "native": {"en": "Select at least one object to subtract", "de": "Mindestens ein abzuziehendes Objekt auswählen"},
+              "reuse": {"en": "Select at least one object to subtract", "de": "Mindestens ein abzuziehendes Objekt auswählen"}
+            },
+            "position": {
+              "kind": "if",
+              "condition": {"kind": "binop", "operation": "==", "left": {"kind": "definition", "name": "cutterCount"}, "right": {"kind": "const", "value": 0}},
+              "then": {"kind": "const", "value": [0, 0.25, 1.3]},
+              "else": {"kind": "const", "value": null}
+            },
+            "tone": {"kind": "const", "value": "warning"}
+          },
+          {
+            "kind": "label",
+            "id": "same-groups",
+            "role": "info",
+            "text": {
+              "native": {"en": "Both groups hold the same objects; select different ones", "de": "Beide Gruppen enthalten dieselben Objekte; andere auswählen"},
+              "reuse": {"en": "Both groups hold the same objects; select different ones", "de": "Beide Gruppen enthalten dieselben Objekte; andere auswählen"}
+            },
+            "position": {
+              "kind": "if",
+              "condition": {
+                "kind": "all",
+                "args": [
+                  {"kind": "binop", "operation": ">=", "left": {"kind": "definition", "name": "cutterCount"}, "right": {"kind": "const", "value": 1}},
+                  {
+                    "kind": "binop",
+                    "operation": "==",
+                    "left": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "baseObjects"}]},
+                    "right": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cutterObjects"}]}
+                  }
+                ]
+              },
+              "then": {"kind": "const", "value": [0, 0.25, 1.3]},
+              "else": {"kind": "const", "value": null}
+            },
+            "tone": {"kind": "const", "value": "error"}
+          },
+          {
+            "kind": "label",
+            "id": "roles",
+            "role": "info",
+            "text": {
+              "native": {
+                "en": "{b} cutter(s) are removed from {a} base object(s); all inputs are consumed",
+                "de": "{b} Werkzeug(e) werden von {a} Basisobjekt(en) abgezogen; alle Eingaben werden verbraucht"
+              },
+              "reuse": {
+                "en": "{b} cutter(s) are removed from {a} base object(s); all inputs are consumed",
+                "de": "{b} Werkzeug(e) werden von {a} Basisobjekt(en) abgezogen; alle Eingaben werden verbraucht"
+              }
+            },
+            "position": {
+              "kind": "if",
+              "condition": {"kind": "definition", "name": "cuttersReady"},
+              "then": {"kind": "const", "value": [0, 0.25, 1.1]},
+              "else": {"kind": "const", "value": null}
+            },
+            "values": {
+              "a": {"value": {"kind": "definition", "name": "baseCount"}, "quantity": "count"},
+              "b": {"value": {"kind": "definition", "name": "cutterCount"}, "quantity": "count"}
+            },
+            "tone": {"kind": "const", "value": "good"}
+          },
+          {
+            "kind": "readout",
+            "id": "readout",
+            "rows": [
+              {
+                "id": "first",
+                "label": {"native": {"en": "Keep (base)", "de": "Behalten (Basis)"}, "reuse": {"en": "Keep (base)", "de": "Behalten (Basis)"}},
+                "value": {"kind": "definition", "name": "baseCount"},
+                "quantity": "count",
+                "tone": {"kind": "const", "value": "good"}
+              },
+              {
+                "id": "second",
+                "label": {
+                  "native": {"en": "Subtract (cutters)", "de": "Abziehen (Werkzeuge)"},
+                  "reuse": {"en": "Subtract (cutters)", "de": "Abziehen (Werkzeuge)"}
+                },
+                "value": {"kind": "definition", "name": "cutterCount"},
+                "quantity": "count",
+                "tone": {"kind": "definition", "name": "cutterTone"}
+              }
+            ]
+          },
+          {"kind": "result", "id": "result", "role": "result"},
+          {
+            "kind": "readout",
+            "id": "result-readout",
+            "rows": [
+              {
+                "id": "volume",
+                "label": {"native": {"en": "Volume", "de": "Volumen"}, "reuse": {"en": "Volume", "de": "Volumen"}},
+                "value": {"kind": "path", "root": "result", "segments": [{"kind": "field", "name": "volume"}]},
+                "quantity": "volume"
+              },
+              {
+                "id": "removedVolume",
+                "label": {"native": {"en": "Removed volume", "de": "Entferntes Volumen"}, "reuse": {"en": "Removed volume", "de": "Entferntes Volumen"}},
+                "value": {"kind": "path", "root": "result", "segments": [{"kind": "field", "name": "removedVolume"}]},
+                "quantity": "volume"
+              },
+              {
+                "id": "parts",
+                "label": {"native": {"en": "Parts", "de": "Teile"}, "reuse": {"en": "Parts", "de": "Teile"}},
+                "value": {"kind": "path", "root": "result", "segments": [{"kind": "field", "name": "parts"}]},
+                "quantity": "count"
+              },
+              {
+                "id": "reason",
+                "label": {"native": {"en": "Not possible", "de": "Nicht möglich"}, "reuse": {"en": "Not possible", "de": "Nicht möglich"}},
+                "value": {
+                  "kind": "if",
+                  "condition": {
+                    "kind": "all",
+                    "args": [
+                      {
+                        "kind": "binop",
+                        "operation": "==",
+                        "left": {"kind": "path", "root": "result", "segments": [{"kind": "field", "name": "status"}]},
+                        "right": {"kind": "const", "value": "refused"}
+                      },
+                      {"kind": "definition", "name": "cuttersReady"}
+                    ]
+                  },
+                  "then": {"kind": "path", "root": "result", "segments": [{"kind": "field", "name": "reason"}]},
+                  "else": {"kind": "const", "value": null}
+                },
+                "quantity": "plain",
+                "tone": {"kind": "const", "value": "error"}
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "interaction": {
+    "spatialGroundPick": false,
+    "pickDisabledStates": ["idle", "committed"],
+    "groundPointerMoveStates": [],
+    "heightDragStates": [],
+    "verticalRodStates": [],
+    "heightConfirmState": null
+  },
+  "commit": {
+    "fromStates": ["committed"],
+    "operation": {
+      "kind": "action",
+      "action": "solid.difference",
+      "params": {
+        "base": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "baseObjects"}]},
+        "cutters": {"kind": "path", "root": "context", "segments": [{"kind": "field", "name": "cutterObjects"}]}
+      }
+    }
+  }
+}

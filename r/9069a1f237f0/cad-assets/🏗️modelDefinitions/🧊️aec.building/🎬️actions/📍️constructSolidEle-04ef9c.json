@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "structure.solidfem.constructSolidElementFrom2PointsAndHeight",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Construct Solid Element From 2 Points And Height", "de": "Volumenelement aus 2 Punkten und Höhe konstruieren" },
+    "reuse": { "en": "Construct Solid Element From 2 Points And Height", "de": "Volumenelement aus 2 Punkten und Höhe konstruieren" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

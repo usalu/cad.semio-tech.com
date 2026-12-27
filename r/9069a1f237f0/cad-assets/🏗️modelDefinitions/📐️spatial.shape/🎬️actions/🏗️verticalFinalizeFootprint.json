@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "box.verticalFinalizeFootprint",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Box Vertical Finalize Footprint", "de": "Grundfläche für die Höhenwahl abschließen" },
+    "reuse": { "en": "Box Vertical Finalize Footprint", "de": "Grundfläche für die Höhenwahl abschließen" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

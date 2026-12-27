@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "building.mushroomcolumn.constructRectangularMushroomColumnWithQuadraticSlab",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Construct Rectangular Mushroom Column With Quadratic Slab", "de": "Rechteckige Pilzstütze mit quadratischer Platte konstruieren" },
+    "reuse": { "en": "Construct Rectangular Mushroom Column With Quadratic Slab", "de": "Rechteckige Pilzstütze mit quadratischer Platte konstruieren" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

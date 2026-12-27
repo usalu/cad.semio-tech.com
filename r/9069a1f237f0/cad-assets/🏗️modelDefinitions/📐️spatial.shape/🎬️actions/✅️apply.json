@@ -1,0 +1,55 @@
+{
+  "schema": "spatial.action",
+  "id": "selection.apply",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Selection Apply", "de": "Auswahl anwenden" },
+    "reuse": { "en": "Selection Apply", "de": "Auswahl anwenden" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.selection.apply",
+      "args": {
+        "operation": {
+          "kind": "path",
+          "root": "params",
+          "segments": [
+            {
+              "kind": "field",
+              "name": "operation"
+            }
+          ]
+        },
+        "seedTargets": {
+          "kind": "path",
+          "root": "params",
+          "segments": [
+            {
+              "kind": "field",
+              "name": "seedTargets"
+            }
+          ]
+        },
+        "kinds": {
+          "kind": "path",
+          "root": "params",
+          "segments": [
+            {
+              "kind": "field",
+              "name": "kinds"
+            }
+          ]
+        }
+      },
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

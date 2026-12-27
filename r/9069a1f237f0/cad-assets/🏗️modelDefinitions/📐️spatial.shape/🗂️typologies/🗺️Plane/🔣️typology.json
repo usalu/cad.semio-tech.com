@@ -1,0 +1,16 @@
+{
+  "schema": "spatial.typology",
+  "id": "spatial.shape.surface.plane",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Plane", "de": "Ebene" },
+    "reuse": { "en": "Plane", "de": "Ebene" }
+  },
+  "description": {
+    "native": { "en": "Typology produced by surface.plane.", "de": "Typologie, die von surface.plane erzeugt wird." },
+    "reuse": { "en": "Typology produced by surface.plane.", "de": "Typologie, die von surface.plane erzeugt wird." }
+  },
+  "actions": ["command.finish", "command.addPoint"],
+  "interactions": ["surface.plane"],
+  "primitiveKinds": ["surface"]
+}

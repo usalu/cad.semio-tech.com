@@ -1,0 +1,21 @@
+{
+  "schema": "spatial.typology",
+  "id": "building.building.roof",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Roof", "de": "Dach" },
+    "reuse": { "en": "Roof", "de": "Dach" }
+  },
+  "description": {
+    "native": { "en": "Top enclosure or covering element.", "de": "Oberer Abschluss bzw. obere Abdeckung." },
+    "reuse": { "en": "Top enclosure or covering element.", "de": "Oberer Abschluss bzw. obere Abdeckung." }
+  },
+  "primitiveKinds": ["surface"],
+  "style": {
+    "color": "#7A9E6E",
+    "edgeColor": "#4A6342",
+    "opacity": 0.7
+  },
+  "actions": [],
+  "interactions": ["building.building.placeRoof"]
+}

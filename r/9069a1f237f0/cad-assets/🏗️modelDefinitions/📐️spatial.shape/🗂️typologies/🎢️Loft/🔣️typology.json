@@ -1,0 +1,16 @@
+{
+  "schema": "spatial.typology",
+  "id": "spatial.shape.surface.loft",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Loft", "de": "Loft" },
+    "reuse": { "en": "Loft", "de": "Loft" }
+  },
+  "description": {
+    "native": { "en": "Typology produced by surface.loft.", "de": "Typologie, die von surface.loft erzeugt wird." },
+    "reuse": { "en": "Typology produced by surface.loft.", "de": "Typologie, die von surface.loft erzeugt wird." }
+  },
+  "actions": ["command.finish", "command.addSelection"],
+  "interactions": ["surface.loft"],
+  "primitiveKinds": ["surface"]
+}

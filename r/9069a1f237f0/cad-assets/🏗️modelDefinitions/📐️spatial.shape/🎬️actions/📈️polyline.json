@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "curve.polyline",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Polyline", "de": "Polylinie" },
+    "reuse": { "en": "Polyline", "de": "Polylinie" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

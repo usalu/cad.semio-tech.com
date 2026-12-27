@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "curve.line",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Line", "de": "Linie" },
+    "reuse": { "en": "Line", "de": "Linie" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

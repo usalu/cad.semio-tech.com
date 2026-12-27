@@ -1,0 +1,23 @@
+{
+  "schema": "spatial.action",
+  "id": "command.addPoint",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Add Point", "de": "Punkt hinzufügen" },
+    "reuse": { "en": "Add Point", "de": "Punkt hinzufügen" }
+  },
+  "steps": [
+    {
+      "operation": "kernel.call",
+      "function": "spatial.action.capability",
+      "assignTo": "result"
+    },
+    {
+      "operation": "return",
+      "result": {
+        "kind": "var",
+        "name": "result"
+      }
+    }
+  ]
+}

@@ -1,23 +1,35 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" /><!--recovery--><script>(function(){var release="3c5f0a81d422",key="semio.reloads.automatic",limit=600000,said=false;function ready(){return!!document.querySelector("#root [data-ui-node-id]")}function afresh(){fetch(location.href,{cache:"reload"}).catch(function(){}).then(function(){location.reload()})}function notice(fatal){if(said)return;if(!document.body){addEventListener("DOMContentLoaded",function(){notice(fatal)});return}said=true;var box=document.createElement("div");box.id="semio-release";box.setAttribute("role","alert");box.style.cssText="visibility:visible;position:fixed;left:0;right:0;z-index:2147483647;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:16px;border:1px solid;background:Canvas;color:CanvasText;font:14px system-ui,sans-serif;text-align:center;"+(fatal?"top:0;bottom:0":"bottom:48px");[["en",fatal?"This page could not be loaded completely.":"A new version is available. Your documents are saved in this browser."],["de",fatal?"Diese Seite konnte nicht vollständig geladen werden.":"Eine neue Version ist verfügbar. Ihre Dokumente sind in diesem Browser gespeichert."]].forEach(function(row){var line=document.createElement("span");line.lang=row[0];line.textContent=row[1];box.appendChild(line)});var button=document.createElement("button");button.type="button";button.textContent="Reload · Neu laden";button.onclick=afresh;box.appendChild(button);document.body.appendChild(box)}function record(){try{var rows=JSON.parse(sessionStorage.getItem(key)||"[]");if(!Array.isArray(rows)||rows.some(function(row){return Date.now()-row.atMs<limit}))return false;rows.push({atMs:Date.now(),reason:"update"});sessionStorage.setItem(key,JSON.stringify(rows.slice(-8)));return true}catch(e){return false}}var going=false;function failed(){if(ready()){notice(false);return}if(going)return;if(record()){going=true;afresh()}else notice(true)}addEventListener("error",function(event){var node=event.target,url=node&&node!==window&&(node.src||node.href);if(url&&url.indexOf("/r/"+release+"/")>=0)failed()},true);addEventListener("vite:preloadError",function(event){event.preventDefault();failed()});addEventListener("unhandledrejection",function(event){var reason=event.reason,text=String(reason&&reason.message||reason);if(/dynamically imported module|Importing a module script failed|packed-load.(missing|corrupt)/i.test(text))failed()});if(typeof BroadcastChannel==="function"){new BroadcastChannel("semio.packed-load.v1").addEventListener("message",function(event){var load=event.data;if(load&&load.stage==="failed"&&(load.code==="missing"||load.code==="corrupt"))failed()})}})();</script><!--/recovery-->
+    <base href="/" />
+    <meta name="robots" content="noindex" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
     <link rel="icon" href="./🛡️favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="./🔖️favicon.ico" sizes="any" />
     <script>(function(){var last="";function sync(){var vv=window.visualViewport;var h=vv&&vv.height>0?vv.height:window.innerHeight;if(!(h>0)||!isFinite(h))return;var px=Math.round(h)+"px";if(px===last)return;last=px;document.documentElement.style.setProperty("--ui-available-height",px)}sync();var vv=window.visualViewport;if(vv&&vv.addEventListener){vv.addEventListener("resize",sync);vv.addEventListener("scroll",sync)}window.addEventListener("resize",sync);window.addEventListener("orientationchange",sync)})();</script>
     <style>html{color-scheme:light dark}html,body,#root{height:var(--ui-available-height,100dvh);margin:0}body{background-color:#f7f3e3;color:#001117}html.dark body{background-color:#001117;color:#f7f3e3}html:not([data-semio-styled]) body{visibility:hidden}</style>
     <script>(function(){var d=document.documentElement,m=window.matchMedia("(prefers-color-scheme: dark)");var a=null;try{var c=JSON.parse(localStorage.getItem("semio.os.config")||"null");var l=c&&c.preferences&&c.preferences["os.config.ui-preferences"];var g=l?JSON.parse(l):null;if(g&&g.version===1&&g.events&&g.events.length){for(var i=0;i<g.events.length;i++){var e=g.events[i];if(e&&e.mutation==="setAppearance")a=e.appearance||null}}}catch(e){}var dark=a==="dark"||(a!=="light"&&m.matches);d.classList.toggle("dark",dark);d.dataset.uiAppearance=dark?"dark":"light";d.style.colorScheme=dark?"dark":"light";if(document.body){document.body.style.colorScheme=dark?"dark":"light";document.body.style.backgroundColor=dark?"#001117":"#f7f3e3";document.body.style.color=dark?"#f7f3e3":"#001117";}})();</script>
     <script>(function(){try{var c=JSON.parse(localStorage.getItem("semio.os.config")||"null");var l=c&&c.preferences&&c.preferences["os.config.ui-preferences"];var g=l?JSON.parse(l):null;if(!g||g.version!==1||!g.events)return;var id=null,themes={};for(var i=0;i<g.events.length;i++){var e=g.events[i];if(!e)continue;if(e.mutation==="setTheme")id=e.themeId||null;if(e.mutation==="setCustomTheme"){if(e.theme)themes[e.themeId]=e.theme;else delete themes[e.themeId]}}var stored=id?themes[id]:null;var t=stored&&stored.config;if(!t||!t.colors)return;var d=document.documentElement;var dark=d.classList.contains("dark");for(var k in t.colors){d.style.setProperty("--color-"+k.replace(/_/g,"-"),t.colors[k])}if(t.spacing)for(var s in t.spacing){d.style.setProperty("--spacing-"+s.replace(/_/g,"-"),t.spacing[s])}d.dataset.uiTheme=id;var appearance=t.appearances&&t.appearances[dark?"dark":"light"];var chrome=appearance&&appearance.chrome;function resolveSimple(ref){return ref&&ref.token&&t.colors[ref.token]?t.colors[ref.token]:undefined}var base=chrome&&resolveSimple(chrome.base);var fg=chrome&&resolveSimple(chrome.foreground);if(document.body){if(base)document.body.style.backgroundColor=base;if(fg)document.body.style.color=fg}}catch(e){}})();</script>
-    <script type="module" crossorigin src="/r/3c5f0a81d422/assets/DH77qo9C.js"></script>
-    <link rel="modulepreload" crossorigin href="/r/3c5f0a81d422/assets/D3wBdwsw.js">
-    <link rel="modulepreload" crossorigin href="/r/3c5f0a81d422/assets/BcmDFyki.js">
-    <link rel="modulepreload" crossorigin href="/r/3c5f0a81d422/assets/CHi62hkc.js">
-    <link rel="stylesheet" crossorigin href="/r/3c5f0a81d422/assets/BhiMOqlu.css">
-  <!--site--><title>semio · CAD</title>
-<meta name="description" content="semio CAD: draw and edit 3D models in your browser. Your documents stay in this browser. — semio CAD: 3D-Modelle im Browser zeichnen und bearbeiten. Ihre Dokumente bleiben in diesem Browser.">
-<style>#semio-boot~[data-semio="packed-load"],[data-slot="panel-tab-frame"]:has(#s-sync-status),[data-slot="navbar-item"]:has(#s-presence-peers),[data-slot="navbar-item"]:has([data-semio-hub-connection="local"]){display:none!important}</style><!--/site--><!--relay--><script>(function(){var from=new BroadcastChannel("semio.packed-load.v1"),to=new BroadcastChannel("semio.boot-progress");from.addEventListener("message",function(event){var load=event.data;if(!load||load.kind!=="load")return;if(load.stage==="ready"){to.postMessage({url:load.file,loaded:load.totalBytes});from.close();to.close()}else to.postMessage(load.stage==="failed"?{url:load.file,failed:true}:{url:load.file,loaded:load.loadedBytes})})})();</script><!--/relay--></head>
+    <link rel="modulepreload" crossorigin href="/r/9069a1f237f0/assets/j0oNkQ_j.js">
+    <link rel="modulepreload" crossorigin href="/r/9069a1f237f0/assets/xhefhOGu.js">
+    <link rel="modulepreload" crossorigin href="/r/9069a1f237f0/assets/B4yOCyGk.js">
+    <link rel="stylesheet" crossorigin href="/r/9069a1f237f0/assets/COzBSTMe.css">
+    <title>CAD · semio</title>
+    <meta name="description" content="Draw and edit 3D models in your browser. Your documents stay in this browser. · Zeichnen und bearbeiten Sie 3D-Modelle im Browser. Ihre Dokumente bleiben in diesem Browser." />
+    <link rel="canonical" href="https://cad.semio-tech.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="semio" />
+    <meta property="og:url" content="https://cad.semio-tech.com/" />
+    <meta property="og:title" content="CAD · semio" />
+    <meta property="og:description" content="Draw and edit 3D models in your browser. Your documents stay in this browser. · Zeichnen und bearbeiten Sie 3D-Modelle im Browser. Ihre Dokumente bleiben in diesem Browser." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:image" content="https://cad.semio-tech.com/og-image.png" />
+    <meta property="og:image:alt" content="semio emblem · semio-Emblem" />
+    <meta name="twitter:card" content="summary" />
+    <script>(()=>{const t={"en":["CAD · semio","Draw and edit 3D models in your browser. Your documents stay in this browser."],"de":["CAD · semio","Zeichnen und bearbeiten Sie 3D-Modelle im Browser. Ihre Dokumente bleiben in diesem Browser."]};const l=(navigator.languages||[]).map(v=>v.slice(0,2).toLowerCase()).find(v=>v in t);if(!l)return;document.documentElement.lang=l;document.title=t[l][0];document.querySelector('meta[name="description"]').content=t[l][1];})()</script>
+  </head>
   <body>
     <script>(function replaceRefusedStorage(scope) {
   try {
@@ -102,24 +114,25 @@
     render();
   };
   render();
-  const resources = new scope.PerformanceObserver((list) => {
+  const resources = typeof scope.PerformanceObserver === "function" ? new scope.PerformanceObserver((list) => {
     for (const entry of list.getEntries())
       if (entry.initiatorType !== "fetch")
         count(entry.name, null);
-  });
-  resources.observe({ type: "resource", buffered: !0 });
+  }) : void 0;
+  resources?.observe({ type: "resource", buffered: !0 });
   const port = typeof scope.BroadcastChannel === "function" ? new scope.BroadcastChannel(config.channel) : null, fail = () => {
     overlay.setAttribute("role", "alert");
     overlay.style.cssText = full;
     heading.textContent = text("failed");
     bar.remove();
     detail.textContent = "";
-    const reload = element("button", "margin-top:8px;padding:4px 12px;pointer-events:auto", card);
+    const reload = element("button", "margin-top:8px;padding:4px 12px;border:1px solid;border-radius:4px;cursor:pointer;pointer-events:auto", card);
     reload.textContent = text("reload");
     reload.onclick = () => scope.location.reload();
     stop();
-  }, failedScript = (event) => {
-    if (event.target?.tagName === "SCRIPT")
+  }, failedAsset = (event) => {
+    const target = event.target;
+    if (target?.tagName === "SCRIPT" || target?.tagName === "LINK" && target.relList.contains("stylesheet"))
       fail();
   };
   if (port)
@@ -129,7 +142,7 @@
       else
         count(event.data.url, event.data.loaded);
     };
-  scope.addEventListener("error", failedScript, !0);
+  scope.addEventListener("error", failedAsset, !0);
   const watch = new scope.MutationObserver(() => {
     if (page.querySelector(config.ready)) {
       stop();
@@ -140,11 +153,11 @@
   watch.observe(page.documentElement, { subtree: !0, childList: !0 });
   function stop() {
     watch.disconnect();
-    resources.disconnect();
+    resources?.disconnect();
     port?.close();
-    scope.removeEventListener("error", failedScript, !0);
+    scope.removeEventListener("error", failedAsset, !0);
   }
-})({files:[["r/3c5f0a81d422/assets/BcmDFyki.js",5766],["r/3c5f0a81d422/assets/CHi62hkc.js",8901],["r/3c5f0a81d422/assets/CUPPpFpk.js",9187],["r/3c5f0a81d422/assets/D3wBdwsw.js",79829],["r/3c5f0a81d422/assets/DH77qo9C.js",112555],["r/3c5f0a81d422/assets/DnDpWYIC.js",44034],["r/3c5f0a81d422/assets/kf8VvvH5.js",6991278],["r/3c5f0a81d422/🔌️plugin-modules/📐️cad/semio_hub_cad_component.core.wasm",51660311]],requirements:["webassembly","jspi","workers","decompression","secure-context"],ready:"#root [data-ui-node-id]",channel:"semio.boot-progress",languages:{"en":{"loading":"Loading {title}","amount":"{loaded} of {total} MB","unsupported":"This browser cannot run {title}. Missing: {missing}. Use a current version of Chrome or Edge.","failed":"Loading {title} failed. Check the connection and reload.","reload":"Reload","requirements":{"webassembly":"WebAssembly","jspi":"WebAssembly JavaScript Promise Integration (JSPI)","workers":"Web Workers","decompression":"DecompressionStream","webgl2":"WebGL 2","secure-context":"a secure connection (HTTPS)"}},"de":{"loading":"{title} wird geladen","amount":"{loaded} von {total} MB","unsupported":"Dieser Browser kann {title} nicht ausführen. Es fehlt: {missing}. Verwenden Sie eine aktuelle Version von Chrome oder Edge.","failed":"{title} konnte nicht geladen werden. Prüfen Sie die Verbindung und laden Sie neu.","reload":"Neu laden","requirements":{"webassembly":"WebAssembly","jspi":"WebAssembly JavaScript Promise Integration (JSPI)","workers":"Web Workers","decompression":"DecompressionStream","webgl2":"WebGL 2","secure-context":"eine sichere Verbindung (HTTPS)"}}}},window,function bootLanguages(preferred, offered) {
+})({files:[["assets/-W9xsMvX.js",129863],["assets/B4yOCyGk.js",14461],["assets/BPtYmgHO.js",69984],["assets/CMFL1MIU.js",13443640],["assets/CjtC4okf.js",16945],["assets/j0oNkQ_j.js",155144],["assets/xhefhOGu.js",11836]],requirements:["webassembly","jspi","workers","decompression","webgl2","secure-context"],ready:"#root [data-ui-node-id], #root [data-semio-window-fault], #root [data-plugin-recovery], #root [data-shell-route-not-found], #root [data-semio-bootstrap-status][role=alert]",channel:"semio.boot-progress",languages:{"en":{"loading":"Loading {title}","amount":"{loaded} of {total} MB","unsupported":"This browser cannot run {title}. Missing: {missing}. Use a current version of Chrome or Edge.","failed":"Loading {title} failed. Check the connection and reload.","reload":"Reload","requirements":{"webassembly":"WebAssembly","jspi":"WebAssembly JavaScript Promise Integration (JSPI)","workers":"Web Workers","decompression":"DecompressionStream","webgl2":"WebGL 2","secure-context":"a secure connection (HTTPS)"}},"de":{"loading":"{title} wird geladen","amount":"{loaded} von {total} MB","unsupported":"Dieser Browser kann {title} nicht ausführen. Es fehlt: {missing}. Verwenden Sie eine aktuelle Version von Chrome oder Edge.","failed":"{title} konnte nicht geladen werden. Prüfen Sie die Verbindung und laden Sie neu.","reload":"Neu laden","requirements":{"webassembly":"WebAssembly","jspi":"WebAssembly JavaScript Promise Integration (JSPI)","workers":"Web Workers","decompression":"DecompressionStream","webgl2":"WebGL 2","secure-context":"eine sichere Verbindung (HTTPS)"}}}},window,function bootLanguages(preferred, offered) {
   for (const tag of preferred) {
     const language = String(tag).toLowerCase().split("-")[0];
     if (offered.indexOf(language) >= 0)
@@ -178,5 +191,5 @@
 
     <div id="root"></div>
     <script>(function(){function reveal(){document.documentElement.dataset.semioStyled="ready"}var link=document.getElementById("semio-play-styles");if(link){if(link.sheet)reveal();else link.addEventListener("load",reveal,{once:true})}else{reveal()}setTimeout(reveal,8000)})();</script>
-  </body>
+  <script src="/r/9069a1f237f0/semio-boot.js"></script></body>
 </html>

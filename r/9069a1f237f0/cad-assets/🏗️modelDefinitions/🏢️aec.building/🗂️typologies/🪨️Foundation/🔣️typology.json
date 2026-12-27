@@ -1,0 +1,21 @@
+{
+  "schema": "spatial.typology",
+  "id": "building.building.foundation",
+  "version": "1.0.0",
+  "label": {
+    "native": { "en": "Foundation", "de": "Fundament" },
+    "reuse": { "en": "Foundation", "de": "Fundament" }
+  },
+  "description": {
+    "native": { "en": "Substructure bearing element.", "de": "Tragendes Element des Unterbaus." },
+    "reuse": { "en": "Substructure bearing element.", "de": "Tragendes Element des Unterbaus." }
+  },
+  "primitiveKinds": ["surface"],
+  "style": {
+    "color": "#8B6914",
+    "edgeColor": "#5C460D",
+    "opacity": 0.88
+  },
+  "actions": [],
+  "interactions": ["building.building.placeFoundation"]
+}
